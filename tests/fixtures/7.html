@@ -1,0 +1,2602 @@
+<!DOCTYPE html>
+<!-- saved from url=(0096)https://transportempiremanager.com/app-android-1/administreaza-avioane.php?tip=avioane&id=288780 -->
+<html lang="PT" style="background-color: rgb(32, 36, 66);"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!-- jQuery -->
+<script type="text/javascript" async="" src="./7_files/identify_b8133453.js.download"></script><script type="text/javascript" async="" src="./7_files/main.MTA2MWE1OWMwMQ.js.download" data-id="D4PG04BC77U0596TK000"></script><script type="text/javascript" async="" src="./7_files/events.js.download"></script><script async="" src="./7_files/fbevents.js.download"></script><script src="./7_files/jquery-3.6.0.min.js.download"></script>
+
+<!-- Bootstrap JS -->
+<script src="./7_files/bootstrap.bundle.min.js.download"></script>
+
+<script>
+  document.documentElement.style.backgroundColor = '#202442';
+  document.body.style.backgroundColor = '#202442';
+</script>
+
+
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <link rel="stylesheet" href="./7_files/bootstrap.min.css">
+  <link rel="shortcut icon" href="https://transportempiremanager.com/app-android-1/assets/img/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="./7_files/swiper.css">
+  <link rel="stylesheet" href="./7_files/bootstrap-icons.css">
+  <link rel="stylesheet" href="./7_files/style.css">
+
+        
+  <title>TEM</title>
+
+
+  <!-- Yandex.Metrika counter
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(98808373, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/98808373" style="position:absolute; left:-9999px;" alt="" /></div></noscript> -->
+<!-- /Yandex.Metrika counter -->
+
+
+
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '723244080435828');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=723244080435828&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+
+
+
+
+
+        <!-- TikTok Pixel Code Start -->
+        <script>
+        !function (w, d, t) {
+          w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+        var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+        ;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+
+          ttq.load('D4PG04BC77U0596TK000');
+          ttq.page();
+        }(window, document, 'ttq');
+        </script>
+        <!-- TikTok Pixel Code End -->
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- TEM Router v7.1 - Cu Cache Local, Optimistic UI, Preloader -->
+<style>
+/* Fix flash sortare */
+.chart-container { visibility: hidden; }
+.chart-container.tem-sorted { visibility: visible; }
+
+/* Preloader fullscreen pentru navigare */
+#tem-preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #202442;
+  z-index: 999999;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+#tem-preloader.active { display: flex; }
+#tem-preloader img {
+  width: 120px;
+  height: 120px;
+  animation: tem-pulse 1.2s ease-in-out infinite;
+}
+@keyframes tem-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.7; }
+}
+#tem-preloader .text {
+  color: rgba(255,255,255,0.6);
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+/* Loading bar subtilă (pentru tranziții rapide) */
+#tem-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 999998;
+  pointer-events: none;
+  display: none;
+}
+#tem-loader .bar {
+  height: 100%;
+  background: linear-gradient(90deg, #1e9bf1, #7462ec, #1e9bf1);
+  background-size: 200% 100%;
+  animation: tem-bar 0.8s linear infinite;
+}
+@keyframes tem-bar {
+  0% { background-position: 200% 0; width: 0; }
+  50% { width: 70%; }
+  100% { background-position: -200% 0; width: 100%; }
+}
+
+/* Offline indicator */
+#tem-offline {
+  position: fixed;
+  bottom: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 999997;
+  box-shadow: 0 4px 15px rgba(239,68,68,0.4);
+  display: none;
+}
+#tem-offline.active { display: flex; align-items: center; gap: 8px; }
+
+/* Syncing indicator */
+#tem-syncing {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 999997;
+  box-shadow: 0 4px 12px rgba(245,158,11,0.4);
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+#tem-syncing.active { display: flex; }
+#tem-syncing .spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: tem-spin 0.6s linear infinite;
+}
+@keyframes tem-spin { to { transform: rotate(360deg); } }
+
+/* Toast notifications */
+#tem-toast {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999996;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.tem-toast-item {
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  animation: tem-toast-in 0.3s ease;
+  pointer-events: auto;
+}
+.tem-toast-item.success { background: linear-gradient(135deg, #22c55e, #16a34a); }
+.tem-toast-item.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+.tem-toast-item.warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
+@keyframes tem-toast-in {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<script>
+/**
+ * TEM Router v7.1
+ * ===============
+ * - AJAX navigation fără refresh
+ * - Cache local pentru pagini (localStorage)
+ * - Optimistic UI pentru acțiuni
+ * - Preloader cu imaginea ta (minim 0.3s sau deloc)
+ * - Efect shimmer pe carduri (minim 0.2s)
+ * - Offline indicator
+ * - Background sync pentru acțiuni
+ *
+ * ============================================================
+ *  !!!  CITESTE INAINTE SA MODIFICI ORICE PAGINA TEM  !!!
+ * ============================================================
+ *  Router-ul incarca paginile prin AJAX si RE-EXECUTA scripturile lor.
+ *  Daca o pagina lasa "reziduuri", ele se ADUNA la fiecare navigare
+ *  si dupa ~10 min de joc INGHEATA telefonul (mai ales pe iOS vechi).
+ *
+ *  REGULI cand scrii cod intr-o pagina TEM:
+ *
+ *  1. setInterval / setTimeout
+ *     - Sunt curatate AUTOMAT la navigare de TEM_CLEANUP.
+ *     - NU te baza pe un interval pornit de ALTA pagina, moare la navigare.
+ *     - Daca vrei un interval care SUPRAVIETUIESTE navigarii (ex: heartbeat),
+ *       foloseste window.TEM_REAL_SETINTERVAL, nu setInterval normal.
+ *
+ *  2. Harti Leaflet (L.map)
+ *     - Sunt distruse AUTOMAT la navigare. Nu apela tu .remove() manual.
+ *
+ *  3. Blocuri <style>
+ *     - Sunt curatate automat de applyStyles (marcaj data-tem-page-style).
+ *     - NU pune acelasi <style> de mai multe ori in aceeasi pagina.
+ *
+ *  4. addEventListener pe document / window / body
+ *     - ATENTIE: astea NU se curata automat. Se ADUNA la fiecare reintrare
+ *       pe pagina. Daca chiar ai nevoie, pune un guard:
+ *         if (window.__temFlagX) return; window.__temFlagX = true;
+ *       ca sa nu se ataseze de mai multe ori.
+ *
+ *  Pe scurt: orice pornesti intr-o pagina, gandeste-te "ce se intampla
+ *  cu asta cand userul navigheaza si revine de 30 de ori?".
+ * ============================================================
+ */
+(function(){'use strict';
+
+// ===== REGISTRU CLEANUP (Bucata B) =====
+// Ține evidența intervalelor/timeout-urilor și a hărților Leaflet
+// pornite de pagina curentă, ca să le putem opri curat la navigare.
+var TEM_CLEANUP = {
+  intervals: [],
+  timeouts: [],
+  maps: [],
+
+  // Înregistrează un interval (apelat de wrapperul de mai jos)
+  addInterval: function(id) { this.intervals.push(id); },
+  addTimeout:  function(id) { this.timeouts.push(id); },
+
+  // Omoară TOT ce a pornit pagina anterioară
+  runAll: function() {
+    // 1. Oprește toate intervalele paginii vechi
+    this.intervals.forEach(function(id){ try { clearInterval(id); } catch(e){} });
+    this.intervals = [];
+
+    // 2. Oprește timeout-urile paginii vechi
+    this.timeouts.forEach(function(id){ try { clearTimeout(id); } catch(e){} });
+    this.timeouts = [];
+
+    // 3. Distruge instanțele Leaflet (hărți) ale paginii vechi
+    this.maps.forEach(function(m){
+      try { if (m && typeof m.remove === 'function') m.remove(); } catch(e){}
+    });
+    this.maps = [];
+  }
+};
+
+// Wrapper peste setInterval/setTimeout: funcționează identic,
+// dar înregistrează ID-ul ca să-l putem opri la navigare.
+(function(){
+  var realSetInterval = window.setInterval;
+  var realSetTimeout  = window.setTimeout;
+  window.TEM_REAL_SETINTERVAL = realSetInterval;  // expus pentru heartbeat
+
+  window.setInterval = function(fn, delay){
+    var id = realSetInterval.apply(window, arguments);
+    TEM_CLEANUP.addInterval(id);
+    return id;
+  };
+  window.setTimeout = function(fn, delay){
+    var id = realSetTimeout.apply(window, arguments);
+    TEM_CLEANUP.addTimeout(id);
+    return id;
+  };
+})();
+
+// Capcană pentru hărțile Leaflet: când o pagină face L.map(...),
+// înregistrăm harta automat ca s-o putem distruge la navigare.
+function temHookLeaflet(){
+  if (typeof window.L === 'undefined' || window.L.__temHooked) return;
+  var realMap = window.L.map;
+  window.L.map = function(){
+    var instance = realMap.apply(window.L, arguments);
+    try { TEM_CLEANUP.maps.push(instance); } catch(e){}
+    return instance;
+  };
+  window.L.__temHooked = true;
+}
+temHookLeaflet();
+
+// ===== CONFIGURARE =====
+var CONFIG = {
+  debug: false,
+  transition: 120,
+  cacheEnabled: true,
+  cacheMaxAge: 45000,      // 45 secunde
+  cacheMaxPages: 15,
+  cacheKey: 'tem_page_cache_v7',
+  actionQueueKey: 'tem_action_queue',
+  preloaderMinTime: 300,   // Preloader minim 0.3s (sau deloc)
+  preloaderDelay: 200      // Delay înainte de a arăta preloader
+};
+
+// ===== EXCLUDERI =====
+// TOATE paginile care NU trebuie încărcate AJAX (fac redirect, returnează JSON, etc.)
+var EXCLUDED = [
+  // ===== ACȚIUNI VEHICULE (toate tipurile) =====
+  'alimenteaza-',      // alimenteaza-avioane.php, alimenteaza-trenuri.php, etc.
+  'repara-',           // repara-avioane.php, repara-trenuri.php, etc.
+  'descarca-marfa',    // descarca-marfa-avioane.php, etc.
+  'pune_pauza',        // pune_pauza-avioane.php, etc.
+  'reia_cursa',        // reia_cursa-avioane.php, etc.
+  
+  // ===== CURSE - TOATE VARIANTELE =====
+  'confirma-cursa',    // confirma-cursa.php, confirma-cursa-trenuri.php, etc.
+  'confirma-',         // orice confirma-*
+  'preia-cursa',       // preia-cursa.php, preia-cursa-trenuri.php, etc.
+  'preia-',            // orice preia-*
+  'adauga-cursa',
+  
+  // ===== EXPLICIT PENTRU TRENURI =====
+  '-trenuri.php',      // orice care se termină cu -trenuri.php
+  'trenuri-',          // orice care începe cu trenuri-
+  
+  // ===== EXPLICIT PENTRU NAVE =====
+  '-nave.php',
+  'nave-',
+  
+  // ===== EXPLICIT PENTRU AVIOANE =====
+  '-avioane.php',
+  'avioane-',
+  
+  // ===== ACȚIUNI BULK =====
+  'reia-toate', 'pauza-toate', 'descarca-tot', 'calculeaza-',
+  
+  // ===== REWARDS & ADS =====
+  'reward.php', 'reward-',
+  
+  // ===== AUTH & ACCOUNT =====
+  'logout.php', 'login.php', 'register.php', 
+  'stergere-cont', 'resetare-cont', 'sterge-',
+  
+  // ===== HĂRȚI =====
+  'map-', 'map.php', 'map2.php', 'harta', 'corporatii-harta',
+  
+  // ===== PLĂȚI & ACHIZIȚII =====
+  'cumpara-diamante', 'cumpara-', 'exchange.php', 'vinde-',
+  
+  // ===== AJAX ENDPOINTS =====
+  '-ajax.php', 'ajax-', 'api/', '.json',
+  
+  // ===== PROCESARE (returnează JSON sau redirect) =====
+  'procesare', 'upgrade.php', 'upgrade-',
+  'actualizeaza-', 'salveaza-', 'trimite-',
+  'accepta-', 'refuza-', 'anuleaza-',
+  'adauga-', 'seteaza-', 'update_',
+  
+  // ===== RELOCARE =====
+  'relocare', 'relocheaza',
+  
+  // ===== CORPORAȚII ACȚIUNI =====
+  'corporatii-contributie', 'corporatii-action'
+];
+
+// ===== STATE =====
+var isNavigating = false;
+var isOnline = navigator.onLine;
+var actionQueue = [];
+var preloaderTimeout = null;
+var preloaderShownAt = null;  // Când s-a afișat preloader-ul
+
+// ===== CACHE MANAGEMENT =====
+var Cache = {
+  getAll: function() {
+    try {
+      return JSON.parse(localStorage.getItem(CONFIG.cacheKey) || '{}');
+    } catch(e) { return {}; }
+  },
+  
+  save: function(cache) {
+    try {
+      // Curăță cache-ul vechi dacă e prea mare
+      var keys = Object.keys(cache);
+      if (keys.length > CONFIG.cacheMaxPages) {
+        // Sortează după timestamp și șterge cele mai vechi
+        keys.sort(function(a, b) { return cache[a].ts - cache[b].ts; });
+        for (var i = 0; i < keys.length - CONFIG.cacheMaxPages; i++) {
+          delete cache[keys[i]];
+        }
+      }
+      localStorage.setItem(CONFIG.cacheKey, JSON.stringify(cache));
+    } catch(e) {
+      // localStorage plin - curăță tot
+      localStorage.removeItem(CONFIG.cacheKey);
+    }
+  },
+  
+  get: function(url) {
+    if (!CONFIG.cacheEnabled) return null;
+    var cache = this.getAll();
+    var key = this.normalizeUrl(url);
+    var item = cache[key];
+    
+    if (!item) return null;
+    
+    // Verifică expirarea
+    if (Date.now() - item.ts > CONFIG.cacheMaxAge) {
+      delete cache[key];
+      this.save(cache);
+      return null;
+    }
+    
+    return item.html;
+  },
+  
+  set: function(url, html) {
+    if (!CONFIG.cacheEnabled) return;
+    // Nu cache-ui pagini cu date real-time
+    if (this.isRealtime(url)) return;
+    
+    var cache = this.getAll();
+    var key = this.normalizeUrl(url);
+    cache[key] = { html: html, ts: Date.now() };
+    this.save(cache);
+  },
+  
+  invalidate: function(url) {
+    var cache = this.getAll();
+    var key = this.normalizeUrl(url);
+    delete cache[key];
+    this.save(cache);
+  },
+  
+  clear: function() {
+    localStorage.removeItem(CONFIG.cacheKey);
+  },
+  
+  normalizeUrl: function(url) {
+    // Elimină timestamp-uri și parametri volatili
+    return url.split('?')[0];
+  },
+  
+  isRealtime: function(url) {
+    var realtime = ['chat.php', 'chat-corporatii.php', 'notificari.php', 'messenger.php','banca.php','procesare_banca',];
+    for (var i = 0; i < realtime.length; i++) {
+      if (url.indexOf(realtime[i]) > -1) return true;
+    }
+    return false;
+  }
+};
+
+// ===== ACTION QUEUE (pentru offline) =====
+var ActionQueue = {
+  load: function() {
+    try {
+      actionQueue = JSON.parse(localStorage.getItem(CONFIG.actionQueueKey) || '[]');
+    } catch(e) { actionQueue = []; }
+  },
+  
+  save: function() {
+    try {
+      localStorage.setItem(CONFIG.actionQueueKey, JSON.stringify(actionQueue));
+    } catch(e) {}
+  },
+  
+  add: function(action) {
+    actionQueue.push({
+      url: action.url,
+      method: action.method || 'GET',
+      body: action.body || null,
+      ts: Date.now()
+    });
+    this.save();
+    log('Action queued:', action.url);
+  },
+  
+  process: function() {
+    if (!isOnline || actionQueue.length === 0) return;
+    
+    showSyncing(actionQueue.length);
+    
+    var queue = actionQueue.slice();
+    actionQueue = [];
+    this.save();
+    
+    var processed = 0;
+    queue.forEach(function(action) {
+      fetch(action.url, {
+        method: action.method,
+        body: action.body,
+        credentials: 'same-origin'
+      }).then(function() {
+        processed++;
+        if (processed === queue.length) {
+          hideSyncing();
+          showToast('Synchronized actions!', 'success');
+        }
+      }).catch(function() {
+        // Re-queue failed action
+        ActionQueue.add(action);
+      });
+    });
+  }
+};
+
+// ===== UI HELPERS =====
+function log() {
+  if (CONFIG.debug) console.log.apply(console, ['[TEM v7.1]'].concat(Array.prototype.slice.call(arguments)));
+}
+
+function createUI() {
+  // Preloader
+  if (!document.getElementById('tem-preloader')) {
+    var pl = document.createElement('div');
+    pl.id = 'tem-preloader';
+    pl.innerHTML = '<img src="assets/img/preload.png" alt=""><div class="text">LOADING...</div>';
+    document.body.appendChild(pl);
+  }
+  
+  // Loading bar
+  if (!document.getElementById('tem-loader')) {
+    var lb = document.createElement('div');
+    lb.id = 'tem-loader';
+    lb.innerHTML = '<div class="bar"></div>';
+    document.body.appendChild(lb);
+  }
+  
+  // Offline indicator
+  if (!document.getElementById('tem-offline')) {
+    var of = document.createElement('div');
+    of.id = 'tem-offline';
+    of.innerHTML = '📵 Offline';
+    document.body.appendChild(of);
+  }
+  
+  // Syncing indicator
+  if (!document.getElementById('tem-syncing')) {
+    var sy = document.createElement('div');
+    sy.id = 'tem-syncing';
+    sy.innerHTML = '<div class="spinner"></div><span>Loading...</span>';
+    document.body.appendChild(sy);
+  }
+  
+  // Toast container
+  if (!document.getElementById('tem-toast')) {
+    var tc = document.createElement('div');
+    tc.id = 'tem-toast';
+    document.body.appendChild(tc);
+  }
+}
+
+function showPreloader() {
+  // DELAY: Arată preloader-ul doar dacă durează mai mult de delay-ul configurat
+  preloaderTimeout = setTimeout(function() {
+    var el = document.getElementById('tem-preloader');
+    if (el && isNavigating) {
+      el.classList.add('active');
+      preloaderShownAt = Date.now();  // Memorează când s-a afișat
+    }
+  }, CONFIG.preloaderDelay);
+}
+
+function hidePreloader() {
+  // Anulează timeout-ul dacă pagina s-a încărcat rapid (preloader nu s-a afișat)
+  if (preloaderTimeout) {
+    clearTimeout(preloaderTimeout);
+    preloaderTimeout = null;
+  }
+  
+  var el = document.getElementById('tem-preloader');
+  if (!el) return;
+  
+  // Dacă preloader-ul e afișat, asigură-te că stă minim CONFIG.preloaderMinTime
+  if (preloaderShownAt) {
+    var elapsed = Date.now() - preloaderShownAt;
+    var remaining = CONFIG.preloaderMinTime - elapsed;
+    
+    if (remaining > 0) {
+      // Așteaptă restul de timp înainte să ascunzi
+      setTimeout(function() {
+        el.classList.remove('active');
+        preloaderShownAt = null;
+      }, remaining);
+    } else {
+      // A trecut deja timpul minim
+      el.classList.remove('active');
+      preloaderShownAt = null;
+    }
+  } else {
+    // Preloader-ul nu a fost afișat, nu trebuie ascuns
+    el.classList.remove('active');
+  }
+}
+
+function showLoader() {
+  var el = document.getElementById('tem-loader');
+  if (el) el.style.display = 'block';
+}
+
+function hideLoader() {
+  var el = document.getElementById('tem-loader');
+  if (el) el.style.display = 'none';
+}
+
+function showOffline() {
+  var el = document.getElementById('tem-offline');
+  if (el) el.classList.add('active');
+}
+
+function hideOffline() {
+  var el = document.getElementById('tem-offline');
+  if (el) el.classList.remove('active');
+}
+
+function showSyncing(count) {
+  var el = document.getElementById('tem-syncing');
+  if (el) {
+    el.querySelector('span').textContent = 'Se sincronizează ' + count + ' acțiuni...';
+    el.classList.add('active');
+  }
+}
+
+function hideSyncing() {
+  var el = document.getElementById('tem-syncing');
+  if (el) el.classList.remove('active');
+}
+
+function showToast(message, type) {
+  var container = document.getElementById('tem-toast');
+  if (!container) return;
+  
+  // Anti-spam: dacă același mesaj a fost afișat în ultimele 2 secunde, îl ignorăm
+  // (previne 5 toast-uri stacked când userul dă click rapid)
+  if (window.__temLastToast && 
+      window.__temLastToast.msg === message && 
+      (Date.now() - window.__temLastToast.ts) < 2000) {
+    return;
+  }
+  window.__temLastToast = { msg: message, ts: Date.now() };
+  
+  var toast = document.createElement('div');
+  toast.className = 'tem-toast-item ' + (type || 'success');
+  toast.textContent = message;
+  container.appendChild(toast);
+  
+  setTimeout(function() {
+    toast.style.opacity = '0';
+    setTimeout(function() { toast.remove(); }, 300);
+  }, 3000);
+}
+
+function hideOldPreloader() {
+  var p = document.getElementById('preloader');
+  if (p) p.style.display = 'none';
+}
+
+function sleep(ms) {
+  return new Promise(function(r) { setTimeout(r, ms); });
+}
+
+// ===== SORTARE FIX =====
+function fixSortare() {
+  var containers = document.querySelectorAll('.chart-container');
+  if (!containers.length) return;
+  
+  var selector = document.getElementById('sortareCurse');
+  var hasPremium = selector && selector.getAttribute('data-premium') === '1';
+  var ultimaSortare = localStorage.getItem('ultima_sortare');
+  
+  function show() {
+    containers.forEach(function(c) { c.classList.add('tem-sorted'); });
+  }
+  
+  if (!hasPremium || !ultimaSortare || ultimaSortare === 'default') {
+    show();
+    return;
+  }
+  
+  if (selector && selector.querySelector('option[value="' + ultimaSortare + '"]')) {
+    selector.value = ultimaSortare;
+    
+    var getData = function(card, key) { return parseFloat(card.getAttribute('data-' + key)) || 0; };
+    var sortKey = '', direction = 'asc';
+    
+    if (ultimaSortare.indexOf('pret_pe_km') > -1) sortKey = 'pret_pe_km';
+    else if (ultimaSortare.indexOf('distanta') > -1) sortKey = 'distanta';
+    else if (ultimaSortare.indexOf('castig') > -1) sortKey = 'castig';
+    if (ultimaSortare.indexOf('desc') > -1) direction = 'desc';
+    
+    if (sortKey) {
+      containers.forEach(function(container) {
+        var cards = Array.from(container.querySelectorAll('.match-card'));
+        cards.sort(function(a, b) {
+          var valA = getData(a, sortKey), valB = getData(b, sortKey);
+          return direction === 'asc' ? valA - valB : valB - valA;
+        });
+        cards.forEach(function(card) { container.appendChild(card); });
+      });
+    }
+  }
+  show();
+}
+
+// ===== NAVIGATION =====
+function isExcluded(href) {
+  if (!href) return true;
+  var u = href.toLowerCase();
+  
+  // Debug: log ce verificăm
+  if (CONFIG.debug) console.log('[TEM v7.1] Checking:', u);
+  
+  for (var i = 0; i < EXCLUDED.length; i++) {
+    if (u.indexOf(EXCLUDED[i].toLowerCase()) > -1) {
+      if (CONFIG.debug) console.log('[TEM v7.1] EXCLUDED by:', EXCLUDED[i]);
+      return true;
+    }
+  }
+  return false;
+}
+
+function shouldIntercept(link) {
+  if (!link || !link.href) return false;
+  if (link.classList.contains('no-ajax')) return false;
+  if (link.dataset && link.dataset.noAjax !== undefined) return false;
+  if (link.hostname !== location.hostname) return false;
+  if (link.target === '_blank') return false;
+  if (link.hasAttribute('download')) return false;
+  if (link.hasAttribute('onclick')) return false;
+  
+  var h = link.getAttribute('href');
+  if (!h || h[0] === '#' || h.indexOf('javascript:') === 0) return false;
+  if (link.closest('.modal.show') || link.closest('.modal-dialog')) return false;
+  if (link.closest('form')) return false;
+  
+  // IMPORTANT: Verifică dacă linkul e în EXCLUDED
+  var excluded = isExcluded(link.href);
+  
+  if (CONFIG.debug && !excluded) {
+    console.log('[TEM v7.1] Will intercept:', link.href);
+  }
+  
+  return !excluded;
+}
+
+function cleanModals() {
+  document.querySelectorAll('.modal-backdrop').forEach(function(e) { e.remove(); });
+  document.querySelectorAll('.modal.show').forEach(function(m) {
+    m.classList.remove('show');
+    m.style.display = 'none';
+  });
+  document.body.classList.remove('modal-open');
+  document.body.style.overflow = '';
+  document.body.style.paddingRight = '';
+}
+
+function updateTopbar(doc) {
+  [['h6 a[href*="banca"]', 'h6'], ['.bi-bell-fill', 'h5'], ['.bi-chat-dots-fill', 'h5']].forEach(function(x) {
+    var n = doc.querySelector(x[0]), o = document.querySelector(x[0]);
+    if (n && o) {
+      var np = n.closest(x[1]), op = o.closest(x[1]);
+      if (np && op) op.innerHTML = np.innerHTML;
+    }
+  });
+}
+
+function updateSidebar(doc) {
+  ['.profile-card .card-top', '.profile-card .card-bottom'].forEach(function(s) {
+    var n = doc.querySelector(s), o = document.querySelector(s);
+    if (n && o) o.innerHTML = n.innerHTML;
+  });
+}
+
+ function applyStyles(doc) {
+  // 1. Șterge TOATE stylurile injectate de Router la navigarea anterioară.
+  //    Fără asta, se adună la infinit (cauza freeze-ului iOS).
+  document.querySelectorAll('style[data-tem-page-style]').forEach(function(old) {
+    old.remove();
+  });
+
+  // 2. Injectează stylurile paginii noi, marcate ca să le putem șterge data viitoare.
+  doc.querySelectorAll('style').forEach(function(s) {
+    var c = s.textContent || '';
+    // Nu atinge stylurile interne ale Router-ului (tem-) și preloader-ul.
+    if (c.indexOf('tem-') > -1 || c.indexOf('preloader') > -1) return;
+
+    var ns = document.createElement('style');
+    ns.setAttribute('data-tem-page-style', '1'); // ← marcajul cheie
+    ns.textContent = c;
+    document.head.appendChild(ns);
+  });
+}
+
+function executeScript(code) {
+  try {
+    var modified = code.replace(/document\.addEventListener\s*\(\s*['"]DOMContentLoaded['"]\s*,\s*function\s*\([^)]*\)\s*\{/g, '(function(){');
+    var script = document.createElement('script');
+    script.textContent = modified;
+    document.body.appendChild(script);
+    setTimeout(function() { script.remove(); }, 100);
+  } catch(e) {
+    log('Script error:', e);
+  }
+}
+
+function runScripts(content, doc) {
+  // Scripturi din conținut
+  content.querySelectorAll('script:not([src])').forEach(function(s) {
+    var c = s.textContent || '';
+    if (c.indexOf('preloader') > -1 || c.indexOf('Swiper') > -1 || c.indexOf('fbq(') > -1 || c.indexOf('gtag(') > -1 || c.indexOf('ttq.') > -1) return;
+    executeScript(c);
+  });
+  
+  // Scripturi din body
+  doc.querySelectorAll('body > script:not([src])').forEach(function(s) {
+    var c = s.textContent || '';
+    if (c.indexOf('updateTimers') > -1 || c.indexOf('loadData') > -1 || c.indexOf('loadOnce') > -1 ||
+        c.indexOf('loadFeed') > -1 || c.indexOf('DOMContentLoaded') > -1 || c.indexOf('sortareCurse') > -1 ||
+        c.indexOf('aplicaSortarea') > -1 || c.indexOf('reloadVehicles') > -1 || c.indexOf('sendAction') > -1 ||
+        c.indexOf('deschideModalDescarcare') > -1 || c.indexOf('countdown') > -1 || c.indexOf('startCountdown') > -1) {
+      executeScript(c);
+    }
+  });
+}
+
+function updateMenu(url) {
+  var menu = document.querySelector('.bottom-navigation');
+  if (!menu) return;
+  var page = (url.split('/').pop().split('?')[0]) || 'home.php';
+  menu.querySelectorAll('.single-nav').forEach(function(nav) {
+    var h = nav.getAttribute('href') || '';
+    var np = h.split('/').pop().split('?')[0];
+    nav.classList.remove('active');
+    if (np === page) nav.classList.add('active');
+    if (h.indexOf('gestioneaza-') > -1 && page.indexOf('gestioneaza-') > -1) nav.classList.add('active');
+  });
+}
+
+function navigate(url, pushState) {
+  if (isNavigating) return Promise.resolve();
+  isNavigating = true;
+  log('Navigate:', url);
+
+  // Bucata B: oprește ceasurile/hărțile paginii pe care o părăsim
+  TEM_CLEANUP.runAll();
+  window.__temNavCount = (window.__temNavCount || 0) + 1;
+  
+  // Verifică cache-ul ÎNAINTE de a arăta loading
+  var cached = Cache.get(url);
+  
+  // Dacă e în cache, nu arăta preloader (e instant)
+  if (cached) {
+    showLoader();
+  } else {
+    showPreloader();
+  }
+  
+  var fetchPromise;
+  if (cached) {
+    fetchPromise = Promise.resolve(cached);
+  } else {
+    // AbortController = ne permite să anulăm fetch-ul când vrem
+    // (timeout, schimbare WiFi→4G, user retry, etc.)
+    var controller = new AbortController();
+    var timeoutId = setTimeout(function(){ 
+      try { controller.abort(); } catch(e){}  // fără argument, compat 100%
+    }, 10000); // 10s timeout — suficient pentru 4G slab dar nu prea mult
+
+    // Salvăm controller-ul global ca să-l putem anula la schimbare conexiune
+    window.__temCurrentFetch = controller;
+
+    fetchPromise = fetch(url, { 
+        credentials: 'same-origin', 
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        signal: controller.signal
+      })
+      .then(function(r) {
+        clearTimeout(timeoutId);
+        window.__temCurrentFetch = null;
+        var ct = r.headers.get('content-type') || '';
+        if (ct.indexOf('application/json') > -1) {
+          window.location.href = url;
+          return null;
+        }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.text();
+      })
+      .catch(function(err) {
+        clearTimeout(timeoutId);
+        window.__temCurrentFetch = null;
+        // Re-throw cu mesaj specific ca să-l prindem mai jos
+        if (err.name === 'AbortError' || String(err).indexOf('timeout') > -1 || !navigator.onLine) {
+          throw new Error('CONNECTION_LOST');
+        }
+        throw err;
+      });
+  }
+  
+  return fetchPromise.then(function(html) {
+    if (!html) return;
+    
+    // Verifică HTML valid
+    if (html.indexOf('<section') === -1 && html.indexOf('matchboard') === -1 && html.indexOf('<body') === -1) {
+      window.location.href = url;
+      return;
+    }
+    
+    // Verifică redirect scripts
+    if (html.indexOf('history.go(') > -1 || html.indexOf('location.href=') > -1 || html.indexOf('window.location') > -1) {
+      window.location.href = url;
+      return;
+    }
+    
+    // Salvează în cache (dacă nu era deja)
+    if (!cached) {
+      Cache.set(url, html);
+    }
+    
+    var parser = new DOMParser();
+    var doc = parser.parseFromString(html, 'text/html');
+    
+    var newContent = doc.querySelector('section.matchboard') || doc.querySelector('.matchboard') || doc.querySelector('section') || doc.querySelector('main');
+    var currentContent = document.querySelector('section.matchboard') || document.querySelector('.matchboard') || document.querySelector('section') || document.querySelector('main');
+    
+    if (!newContent || !currentContent) {
+      window.location.href = url;
+      return;
+    }
+    
+    // Fade out (rapid dacă e din cache)
+    var fadeTime = cached ? 50 : CONFIG.transition;
+    currentContent.style.transition = 'opacity ' + fadeTime + 'ms';
+    currentContent.style.opacity = '0';
+    
+    return sleep(fadeTime).then(function() {
+      // Update content
+      currentContent.innerHTML = newContent.innerHTML;
+      currentContent.className = newContent.className;
+      
+      applyStyles(doc);
+      updateTopbar(doc);
+      updateSidebar(doc);
+      temHookLeaflet();         // Bucata B: prinde L.map dacă Leaflet s-a încărcat
+      runScripts(currentContent, doc);
+      temHookLeaflet();         // și încă o dată, în caz că scriptul tocmai a încărcat L
+      fixSortare();
+      
+      // Fade in
+      currentContent.style.opacity = '1';
+      
+      return sleep(fadeTime);
+    }).then(function() {
+      currentContent.style.transition = '';
+      
+      if (pushState !== false) {
+        history.pushState({ tem: true, url: url }, '', url);
+      }
+      
+      var title = doc.querySelector('title');
+      if (title) document.title = title.textContent;
+      
+      // Scroll - verifică go=top
+      if (url.indexOf('go=top') > -1) {
+        window.scrollTo(0, 0);
+      }
+      
+      updateMenu(url);
+      cleanModals();
+      
+      document.dispatchEvent(new CustomEvent('tem:pageload', { detail: { url: url } }));
+      log('Done:', url, cached ? '(from cache)' : '(fetched)');
+    });
+    
+  }).catch(function(e) {
+    console.error('[TEM v7.1]', e);
+    // Dacă e CONNECTION_LOST, NU mai facem location.href (ar bloca din nou)
+    // În schimb, salvăm URL-ul ca să-l reîncercăm automat când revine netul.
+    if (String(e).indexOf('CONNECTION_LOST') > -1) {
+      window.__temPendingUrl = url; // memorăm ca să-l reîncercăm la 'online'
+      showToast('Poor connection, will retry when online.', 'warning');
+    } else {
+      window.location.href = url;
+    }
+  }).finally(function() {
+    isNavigating = false;
+    hidePreloader();
+    hideLoader();
+  });
+}
+
+// Interceptează butoanele de acțiuni DOAR pentru invalidare cache
+function setupOptimisticActions() {
+  // Nu facem nimic - lăsăm paginile să funcționeze cum funcționau
+  // Doar invalidăm cache-ul la click pe acțiuni
+  document.addEventListener('click', function(e) {
+    var link = e.target.closest('a');
+    if (!link) return;
+    
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('alimenteaza-') > -1 || 
+        href.indexOf('repara-') > -1 || 
+        href.indexOf('descarca-') > -1 ||
+        href.indexOf('confirma-') > -1 ||
+        href.indexOf('preia-') > -1) {
+      Cache.invalidate(location.href);
+    }
+  }, false);
+}
+
+// ===== INIT =====
+function init() {
+  createUI();
+  hideOldPreloader();
+  ActionQueue.load();
+  
+  // Prefetch pe touchstart (mobil) - încarcă pagina în cache când user pune degetul
+  var prefetchingUrl = null;
+  document.addEventListener('touchstart', function(e) {
+    var link = e.target.closest('a');
+    if (!shouldIntercept(link)) return;
+    
+    var url = link.href;
+    // Nu prefetch dacă e deja în cache sau deja prefetching
+    if (Cache.get(url) || prefetchingUrl === url) return;
+    
+    prefetchingUrl = url;
+    log('Prefetching on touch:', url);
+    
+    // Fetch în background (low priority)
+    fetch(url, { 
+      credentials: 'same-origin',
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+      priority: 'low'
+    })
+    .then(function(r) {
+      if (!r.ok) return null;
+      var ct = r.headers.get('content-type') || '';
+      if (ct.indexOf('application/json') > -1) return null;
+      return r.text();
+    })
+    .then(function(html) {
+      if (html && html.indexOf('<section') > -1) {
+        Cache.set(url, html);
+        log('Prefetched:', url);
+      }
+    })
+    .catch(function() {})
+    .finally(function() {
+      prefetchingUrl = null;
+    });
+  }, { passive: true });
+  
+  // Click handler pentru navigare
+  document.addEventListener('click', function(e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var link = e.target.closest('a');
+    if (!shouldIntercept(link)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    navigate(link.href);
+  }, true);
+  
+  // History handler
+  window.addEventListener('popstate', function(e) {
+    var url = (e.state && e.state.url) ? e.state.url : location.href;
+    navigate(url, false);
+  });
+  
+  // Online/Offline handlers
+  window.addEventListener('online', function() {
+    isOnline = true;
+    hideOffline();
+    ActionQueue.process();
+    showToast('Connection restored', 'success');
+    // Dacă userul a eșuat o navigare când netul a căzut, încercăm acum.
+    if (window.__temPendingUrl) {
+      var pending = window.__temPendingUrl;
+      window.__temPendingUrl = null;
+      setTimeout(function(){ navigate(pending, false); }, 500);
+    }
+  });
+  
+  window.addEventListener('offline', function() {
+    isOnline = false;
+    showOffline();
+    // CRITIC: dacă există un fetch în desfășurare când moare netul, îl anulăm
+    // Asta previne preloader-ul agățat la infinit
+    if (window.__temCurrentFetch) {
+      try { window.__temCurrentFetch.abort(); } catch(e){}
+    }
+    // Asigură că preloader-ul nu rămâne agățat
+    isNavigating = false;
+    hidePreloader();
+    hideLoader();
+  });
+
+  // Detecție schimbare tip conexiune (WiFi → 4G și invers)
+  // iOS Safari suportă asta din ~iOS 11+
+  if (navigator.connection) {
+    navigator.connection.addEventListener('change', function(){
+      // Dacă suntem la mijlocul unei navigări când se schimbă rețeaua,
+      // anulăm fetch-ul actual. Browser-ul oricum îl va abandona,
+      // dar noi îl debloca instant ca să nu stea preloader-ul.
+      if (window.__temCurrentFetch && isNavigating) {
+        try { window.__temCurrentFetch.abort(); } catch(e){}
+        showToast('Network changed, trying again...', 'warning');
+        // Reîncercăm navigarea după 500ms (timp ca noua rețea să se stabilizeze)
+        setTimeout(function(){ navigate(location.href, false); }, 500);
+      }
+    });
+  }
+  
+  if (!navigator.onLine) {
+    isOnline = false;
+    showOffline();
+  }
+  
+  // Setup optimistic actions
+  setupOptimisticActions();
+  
+  // ===== OFFLINE FORM GUARD =====
+  // Daca userul submite un form cand navigator.onLine === false,
+  // blocam submit-ul si afisam toast. Userul ramane pe pagina actuala
+  // si poate re-incerca cand revine netul. NU salvam nimic local.
+  document.addEventListener('submit', function(e) {
+    if (!navigator.onLine) {
+      e.preventDefault();
+      e.stopPropagation();
+      showToast('No connection. Please try again when online.', 'warning');
+      return false;
+    }
+  }, true);
+
+  // ===== OFFLINE LINK GUARD =====
+  // Pentru link-uri care nu trec prin Router (no-ajax sau EXCLUDED):
+  // dacă netul e mort când userul dă click, blocăm navigarea nativă
+  // (care ar duce la dinozaurul Chrome) și afișăm toast în loc.
+  // 
+  // ACOPERĂ:
+  //   1. <a href="..."> normal
+  //   2. <div onclick="window.location.href='...'"> (markere hartă, badge-uri, etc.)
+  //   3. Orice element cu onclick care conține navigare
+  document.addEventListener('click', function(e) {
+    if (navigator.onLine) return; // online, las codul curent să facă ce face
+    
+    // CAZ 1: link <a> clasic
+    var link = e.target.closest('a');
+    if (link && link.href) {
+      var h = link.getAttribute('href') || '';
+      // Permite ancore, javascript:, mailto:, tel:
+      if (h === '' || h[0] === '#' || h.indexOf('javascript:') === 0 || 
+          h.indexOf('mailto:') === 0 || h.indexOf('tel:') === 0) return;
+      // Permite link-uri externe în tab nou
+      if (link.target === '_blank') return;
+      // Blocăm navigarea
+      e.preventDefault();
+      e.stopPropagation();
+      showToast('No connection. Please try again when online.', 'warning');
+      return false;
+    }
+    
+    // CAZ 2: element cu onclick="window.location.href='...'" sau similar
+    // Verificăm toți părinții până la 5 nivele
+    var el = e.target;
+    var maxLevels = 5;
+    while (el && maxLevels-- > 0) {
+      var onclickAttr = el.getAttribute && el.getAttribute('onclick');
+      if (onclickAttr && (onclickAttr.indexOf('window.location') > -1 || 
+                          onclickAttr.indexOf('location.href') > -1)) {
+        // Acest element ar face navigare → blocăm
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation(); // important: blocăm și onclick-ul inline
+        showToast('No connection. Please try again when online.', 'warning');
+        return false;
+      }
+      el = el.parentElement;
+    }
+  }, true);
+  
+  // ============================================================
+  // ===== SLOW CONNECTION WATCHDOG ============================
+  // ============================================================
+  // SCENARIU ACOPERIT:
+  //   Userul are net 4G slab / bulă temporară de conexiune.
+  //   navigator.onLine raportează TRUE (browser nu știe că-i lent).
+  //   User dă click → navigare pleacă, dar serverul răspunde foarte încet.
+  //   Fără asta, userul ar vedea pagina veche "înghețată" 30-60 secunde
+  //   fără să știe ce se întâmplă.
+  //
+  // CE FACE:
+  //   La fiecare submit form sau click pe link non-AJAX (care va face
+  //   navigare nativă, NU prin Router), pornim un timer de 20 secunde.
+  //   Dacă pagina nouă chiar se încarcă în <20s → timer-ul moare odată
+  //   cu pagina veche (pagehide). User nu vede nimic.
+  //   Dacă la 20s suntem ÎNCĂ pe aceeași pagină → afișăm toast
+  //   "Connection is slow" ca să-i dăm de știre că netul are probleme.
+  //
+  // DE CE NU SE CONFLICTEAZĂ CU OFFLINE GUARDS:
+  //   Offline guards (de mai sus) folosesc capture: true și fac
+  //   preventDefault + stopPropagation. Dacă userul e offline, ele
+  //   intervin PRIMUL și opresc eventul. Watchdog-ul de mai jos
+  //   folosește capture: false, deci NU se mai execută dacă offline
+  //   guard a oprit propagarea.
+  //
+  // DE CE NU AFIȘĂM PRELOADER:
+  //   Userul a renunțat la preloader între pagini — îl enerva pe afișări
+  //   repetate. Watchdog-ul e SILENȚIOS până la 20s, când doar afișează
+  //   un toast discret.
+  //
+  // DE CE 20 SECUNDE:
+  //   - 4G normal: 1-3s pe load → user nu vede nimic
+  //   - 4G slab/bulă: 5-15s → user nu vede nimic, pagina chiar se încarcă
+  //   - Bulă lungă: >20s → toast informativ
+  //
+  // ZERO IMPACT PE PERFORMANȚĂ:
+  //   Codul rulează DUPĂ ce userul a dat click. Browser-ul face navigarea
+  //   în paralel. setTimeout(20000) e doar un programator, nu blochează nimic.
+  //   Când pagina nouă se încarcă, pagehide/load distruge timer-ul.
+  // ============================================================
+  var slowConnTimer = null;
+  
+  function startSlowWatchdog() {
+    if (slowConnTimer) clearTimeout(slowConnTimer);
+    slowConnTimer = setTimeout(function() {
+      // Daca am ajuns aici, pagina nu s-a schimbat in 20s
+      // (pagehide/load ar fi distrus timer-ul daca am fi navigat)
+      showToast('Connection is slow. Please check your internet.', 'warning');
+      slowConnTimer = null;
+    }, 20000);
+  }
+  
+  function stopSlowWatchdog() {
+    if (slowConnTimer) {
+      clearTimeout(slowConnTimer);
+      slowConnTimer = null;
+    }
+  }
+  
+  // La click pe link care NU trece prin Router (no-ajax sau EXCLUDED) → porneste watchdog
+  // Link-urile prin Router au deja timeout 10s in fetchPromise, nu au nevoie de watchdog.
+  // 
+  // ACOPERĂ atât <a href> cât și <div onclick="window.location.href...">
+  document.addEventListener('click', function(e) {
+    if (!navigator.onLine) return; // offline guard de mai sus se ocupa
+    
+    // CAZ 1: link <a> clasic
+    var link = e.target.closest('a');
+    if (link && link.href) {
+      var h = link.getAttribute('href') || '';
+      if (h === '' || h[0] === '#' || h.indexOf('javascript:') === 0 || 
+          h.indexOf('mailto:') === 0 || h.indexOf('tel:') === 0) return;
+      if (link.target === '_blank') return;
+      // Daca link-ul AR fi interceptat de Router (AJAX), NU pornim watchdog
+      if (shouldIntercept(link)) return;
+      // Link non-AJAX → watchdog
+      startSlowWatchdog();
+      return;
+    }
+    
+    // CAZ 2: element cu onclick="window.location.href='...'"
+    var el = e.target;
+    var maxLevels = 5;
+    while (el && maxLevels-- > 0) {
+      var onclickAttr = el.getAttribute && el.getAttribute('onclick');
+      if (onclickAttr && (onclickAttr.indexOf('window.location') > -1 || 
+                          onclickAttr.indexOf('location.href') > -1)) {
+        // Element care va face navigare nativă → watchdog
+        startSlowWatchdog();
+        return;
+      }
+      el = el.parentElement;
+    }
+  }, false); // capture: false, ruleaza DUPA offline guard
+  
+  // La submit form → porneste watchdog (toate form POST fac navigare nativa)
+  document.addEventListener('submit', function(e) {
+    if (!navigator.onLine) return; // offline guard de mai sus se ocupa
+    startSlowWatchdog();
+  }, false); // capture: false
+  
+  // Cand pagina se schimba (navigare reusita), opreste watchdog.
+  // pagehide se declanseaza inainte ca pagina veche sa moara.
+  window.addEventListener('pagehide', stopSlowWatchdog);
+  // Dublu safety pentru iOS WebView (pagehide e capricios):
+  // 'load' pe pagina noua (dar pagina veche moare oricum cu timer-ul ei).
+  window.addEventListener('load', stopSlowWatchdog);
+  // ============================================================
+  // ===== END SLOW CONNECTION WATCHDOG ========================
+  // ============================================================
+  
+  // Fix sortare inițial
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fixSortare);
+  } else {
+    fixSortare();
+  }
+  
+  // Safety: arată sortare după 1.5s oricum
+  setTimeout(function() {
+    document.querySelectorAll('.chart-container').forEach(function(c) {
+      c.classList.add('tem-sorted');
+    });
+  }, 1500);
+  
+  log('Router v7.1 initialized');
+}
+
+// Start
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+
+// ===== PUBLIC API =====
+window.TEMRouter = {
+  navigateTo: navigate,
+  refresh: function() { Cache.invalidate(location.href); navigate(location.href, false); },
+  clearCache: function() { Cache.clear(); },
+  exclude: function(pattern) { EXCLUDED.push(pattern); },
+  debug: function(v) { CONFIG.debug = v; },
+  toast: showToast,
+  setConfig: function(key, value) { if (CONFIG.hasOwnProperty(key)) CONFIG[key] = value; },
+  version: '7.1'
+};
+
+})(); 
+
+
+//TEMRouter.debug(true);
+</script>
+
+
+
+
+
+
+
+<!-- Include meta viewport pentru responsive design -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    .avioane-card {
+        background-color: #2d325a; 
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+    .avioane-card h5 {
+        margin-bottom: 8px;
+    }
+    .avioane-card p {
+        margin: 0;
+        font-size: 0.9rem;
+    }
+ 
+
+    .avioane-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* Spațiu între coloane */
+}
+
+.avioane-col {
+    flex: 1 1 45%; /* Fiecare coloană ocupă 45% din lățime */
+    box-sizing: border-box;
+}
+
+.avioane-item {
+    display: flex;
+    align-items: center;
+    font-size: 16px; /* Dimensiunea textului */
+    margin: 10px 0;
+}
+
+.avioane-emoji {
+    font-size: 24px; /* Dimensiunea emoji-ului */
+    margin-right: 10px; /* Spațiu între emoji și text */
+}
+
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    background-color: #202442; /* Fundal deschis */
+     
+    border-radius: 8px; /* Colțuri rotunjite */
+    padding: 10px 15px; /* Spațiu interior */
+    margin-bottom: 20px; /* Spațiu sub bară */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Umbră subtilă */
+    font-size: 16px; /* Dimensiunea textului */
+    font-family: Arial, sans-serif; /* Font modern */
+}
+
+.status-emoji {
+    font-size: 20px; /* Dimensiunea emoji-ului */
+    margin-right: 10px; /* Spațiu între emoji și text */
+}
+
+.status-text {
+    flex-grow: 1; /* Permite textului să ocupe spațiul necesar */
+    color: #fff; /* Culoare text */
+    word-break: break-word; /* Permite textului lung să se rupă pe mai multe linii */
+}
+.status-bar.unified {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Spațiu între status și buton */
+    background-color: #202442;
+     
+    border-radius: 8px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+.status-bar .btn {
+    font-size: 14px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin-left: 10px; /* Spațiu între text și buton */
+}
+
+
+
+.sell-container {
+    display: flex;
+  /*  align-items: center;*/
+    border: 1px solid #dc3545; /* Border roșu */
+    border-radius: 4px; /* Colțuri rotunjite */
+    overflow: hidden; /* Asigură că totul rămâne în container */
+    height: 32px; /* Înălțimea unui btn-sm */
+    font-size: 12px; /* Dimensiunea textului pentru btn-sm */
+    width: 100%; /* Ocupă întreaga lățime disponibilă */
+}
+
+.sell-left,
+.sell-right {
+    width: 50%; /* Împarte ansamblul în două părți egale */
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centrează textul */
+}
+
+.sell-button {
+    background-color: #dc3545; /* Fundal roșu */
+    color: white; /* Text alb */
+    border: none; /* Fără border suplimentar */
+    padding: 0; /* Fără padding suplimentar */
+    font-size: 12px; /* Dimensiune text mic */
+    height: 100%; /* Face butonul să ocupe întreaga înălțime */
+    width: 100%; /* Butonul ocupă întreaga lățime a părții stângi */
+    cursor: pointer;
+    border-right: 1px solid #dc3545; /* Linie între buton și suma din dreapta */
+    border-radius: 0; /* Elimină colțurile rotunjite ale butonului */
+}
+
+.sell-button:hover {
+    background-color: #bb2d3b; /* Roșu mai închis la hover */
+}
+
+.sell-right {
+    color: #fff; /* Text roșu */
+    background-color: transparent; /* Fundal transparent */
+    font-size: 12px; /* Dimensiune text mic */
+    line-height: 32px; /* Aliniere verticală */
+    white-space: nowrap; /* Previne textul lung să se rupă */
+}
+
+
+
+
+.upgrade-container {
+    display: flex;
+ /*   align-items: center; */
+    border: 1px solid #ffc107; /* Border galben pentru warning */
+    border-radius: 4px; /* Colțuri rotunjite */
+    overflow: hidden; /* Asigură că totul rămâne în container */
+    height: 32px; /* Înălțimea unui btn-sm */
+    font-size: 12px; /* Dimensiunea textului pentru btn-sm */
+    width: 100%; /* Ocupă întreaga lățime disponibilă */
+}
+
+.upgrade-left,
+.upgrade-right {
+    width: 50%; /* Împarte ansamblul în două părți egale */
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centrează textul */
+}
+
+.upgrade-button {
+    background-color: #ffc107; /* Fundal galben */
+    color: black; /* Text negru pentru contrast */
+    border: none; /* Fără border suplimentar */
+    padding: 0; /* Fără padding suplimentar */
+    font-size: 12px; /* Dimensiune text mic */
+    height: 100%; /* Face butonul să ocupe întreaga înălțime */
+    width: 100%; /* Butonul ocupă întreaga lățime a părții stângi */
+    cursor: pointer;
+    border-right: 1px solid #ffc107; /* Linie între buton și suma din dreapta */
+    border-radius: 0; /* Elimină colțurile rotunjite ale butonului */
+   /* font-weight: bold;  Text mai proeminent */
+}
+
+.upgrade-button:hover {
+    background-color: #e0a800; /* Galben mai închis la hover */
+}
+
+.upgrade-right {
+    color: #fff; /* Text galben */
+    background-color: transparent; /* Fundal transparent */
+    font-size: 12px; /* Dimensiune text mic */
+    line-height: 32px; /* Aliniere verticală */
+    white-space: nowrap; /* Previne textul lung să se rupă */
+}
+
+
+
+
+
+
+
+
+.avioane-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px; /* Spațiu între coloane */
+ /*    margin-bottom: 20px; Spațiu între rânduri */
+}
+
+.avioane-col {
+    width: 100%; /* Coloanele ocupă întreaga lățime */
+}
+
+.avioane-item {
+    display: flex; /* Layout flexibil pentru așezare pe o linie */
+    align-items: center; /* Aliniere verticală */
+    font-size: 14px; /* Font pentru text */
+    margin: 8px 0; /* Spațiu între rânduri */
+}
+
+.attribute-text {
+    flex: 1; /* Ocupă 1/3 din lățime */
+    text-align: left; /* Aliniere la stânga */
+    padding-right: 10px; /* Spațiu între text și stele */
+    white-space: nowrap; /* Previne ruperea textului */
+    overflow: hidden; /* Ascunde textul lung */
+    text-overflow: ellipsis; /* Adaugă ... pentru text prea lung */
+}
+
+.attribute-stars {
+    flex: 2; /* Ocupă 2/3 din lățime */
+    display: flex;
+    justify-content: space-between; /* Distribuie stelele uniform */
+    white-space: nowrap; /* Previne ruperea stelelor pe mai multe linii */
+}
+
+.star {
+    font-size: 20px; /* Dimensiunea mai mare a stelelor */
+    line-height: 1; /* Ajustează spațierea între rânduri pentru stele */
+    width: 10%; /* Asigură proporția pentru fiecare stea */
+    text-align: center;
+}
+
+.star.gold {
+    color: gold; /* Stele aurii */
+}
+
+.star.grey {
+    color: grey; /* Stele goale */
+}
+
+.star.green {
+    color: gold; /* Ultima stea verde dacă nivelul < 5 */
+}
+
+
+
+</style>
+</head>
+<body>
+<!----
+<div id="preloader">
+    <div class="img-container">
+      <img class="img-fluid" height="150" width="150" src="assets/img/preload.png" alt="">
+      <p>        Twining Consulting 🇵🇹
+</p>
+    </div>
+  </div>---->
+  <!-- welcome slider Section -->
+  <section class="news mx-3 position-relative pb-5 mb-5">
+    
+
+
+<div class="bottom-navigation">
+  <a href="https://transportempiremanager.com/app-android-1/home.php" class="single-nav no-ajax ">
+    <i class="bi bi-house "></i>
+    <span>Gerir</span>
+  </a>
+
+  <a href="https://transportempiremanager.com/app-android-1/gestioneaza-avioane.php?go=top" class="single-nav no-ajax ">
+    <i class="bi bi-sign-turn-slight-right"></i>
+    <span>Despacho</span>
+  </a>
+
+  <!----      <a href="garaj.php" class="single-nav no-ajax active">
+  <i class="bi bi-gear"></i>
+  <span>Garaj</span>
+  </a>---->
+
+   
+          <a href="https://transportempiremanager.com/app-android-1/corporatia-mea.php" class="single-nav no-ajax ">
+            <i class="bi bi-people"></i>
+            <span>Corporação</span>
+          </a>
+  
+        <a href="https://transportempiremanager.com/app-android-1/campanii.php" class="single-nav no-ajax ">
+        <i class="bi bi-bullseye"></i>
+        <span>Campanhas</span>
+      </a>
+              <a href="https://transportempiremanager.com/app-android-1/chat.php" class="single-nav no-ajax ">
+            <i class="bi bi-chat-dots"></i>
+            <span>Chat 🇵🇹</span>
+        </a>
+        
+
+</div>
+<script>
+document.querySelectorAll('.bottom-navigation .single-nav').forEach(btn => {
+    btn.addEventListener('click', function() {
+        // Scoate active de pe toate
+        document.querySelectorAll('.bottom-navigation .single-nav').forEach(b => b.classList.remove('active'));
+        // Pune active pe cel apăsat
+        this.classList.add('active');
+        // Efect scurt de "press"
+        this.style.transform = 'scale(0.95)';
+        setTimeout(() => this.style.transform = '', 100);
+    });
+});
+</script>    
+<div class="d-flex justify-content-end align-items-center mt-2 mb-1 gap-1">
+ 
+
+<!----<h5 class="mb-0 me-3"><a href="#" class="no-ajax"><i class="bi bi-people-fill position-relative text-light"></i></a></h5>
+<h5 class="mb-0 me-3"><a href="limba.php" class="no-ajax">🇵🇹</a></h5>
+---->
+
+<h5 class="mb-0 me-3"><a href="https://transportempiremanager.com/app-android-1/messenger.php" class="no-ajax"><i class="bi bi-chat-dots-fill position-relative text-light"></i></a></h5>
+
+
+<h5 class="mb-0 me-3"><a href="https://transportempiremanager.com/app-android-1/notificari.php" class="no-ajax"><i class="bi bi-bell-fill position-relative text-warning"><small><span class="position-absolute bg-gradient top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span></small></i></a></h5>
+ 
+
+    <a href="https://transportempiremanager.com/app-android-1/cumpara-diamante-rc.php" class="no-ajax">
+        <img src="./7_files/plus.png" width="25" alt="">
+      </a>
+      <h6 class="mb-0 me-3"><a href="https://transportempiremanager.com/app-android-1/cumpara-diamante-rc.php" class="text-white no-ajax"><!----38----> <i class="bi bi-gem "></i></a></h6>
+
+
+
+      
+      <a href="https://transportempiremanager.com/app-android-1/exchange.php" class="no-ajax">
+        <img src="./7_files/plus.png" width="25" alt="">
+      </a>
+      <h6 class="mb-0"><a href="https://transportempiremanager.com/app-android-1/banca.php" class="text-white no-ajax">19.7b €</a></h6>
+
+      <div class="btn pe-0 me-1" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+        <img src="./7_files/profile.png" width="35" alt="">
+      </div>
+      <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+        <div>
+          <section class="profile px-3">
+            <div class="d-flex justify-content-between align-items-center py-4">
+              <a href="https://transportempiremanager.com/app-android-1/administreaza-avioane.php?tip=avioane&amp;id=288780#" data-bs-dismiss="offcanvas" class="no-ajax">
+                <i class="bi bi-arrow-left text-white"></i>
+              </a>
+              <p class="mb-0 text-white">O Teu Resumo</p>
+              <a href="https://transportempiremanager.com/app-android-1/edit-profile.php" class="no-ajax">
+                <i class="bi bi-pencil-square text-white"></i>
+              </a>
+            </div>
+<div class="d-flex gap-2 flex-grow-1 align-items-start">
+  <img src="./7_files/profile.png" width="55" height="55" alt="">
+
+  <!-- coloana de text se poate intinde + permite truncare -->
+  <div class="flex-grow-1 pb-3" style="min-width:0;">
+    <h4 class="text-white mb-0 text-truncate">
+      MasterChii      <a class="no-ajax" href="https://transportempiremanager.com/app-android-1/profile.php?id=52854">👁️</a>
+    </h4>
+
+    <!-- UUID (stanga) + monede (dreapta) pe ACELASI RAND -->
+    <div class="d-flex justify-content-between align-items-center w-100">
+      <div class="text-white overflow-hidden text-truncate me-2">
+        UUID
+        <span id="uuid">
+          41760796021a        </span>
+        <span class="ms-1" onclick="copyToClipboard(this)">📋</span>
+      </div>
+
+              <div class="text-white small ms-2 flex-shrink-0 gradient-btn p-1 rounded py-0 pe-2" data-bs-toggle="modal" data-bs-target="#modalPuncteC" style="cursor:pointer">
+          🪙 8        </div>
+          </div>
+  </div>
+</div>
+
+<script>
+function copyToClipboard(el, self = false) {
+  const text = self ? el.textContent.trim() : el.previousElementSibling.textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    // Creează toast container dacă nu există
+    let toastContainer = document.querySelector('.toast-container');
+    if (!toastContainer) {
+      toastContainer = document.createElement('div');
+      toastContainer.className = 'toast-container position-fixed top-0 end-0 p-3';
+      document.body.appendChild(toastContainer);
+    }
+
+    // Creează toast
+    const toast = document.createElement('div');
+    toast.className = 'toast align-items-center text-bg-success border-0';
+    toast.setAttribute('role', 'alert');
+    toast.innerHTML = `
+      <div class="d-flex">
+        <div class="toast-body"><strong>${text}</strong> copiado para a área de transferência!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    `;
+    toastContainer.appendChild(toast);
+
+    // Afișează și elimină după
+    const bsToast = new bootstrap.Toast(toast, { delay: 2500 });
+    bsToast.show();
+    toast.addEventListener('hidden.bs.toast', () => toast.remove());
+  });
+}
+</script>
+
+ 
+            <div class="profile-card">
+              <div class="card-top d-flex justify-content-between">
+                <div>
+                  <p class="mb-1">Saldo Atual</p>
+                  <h3>19.7b €</h3>
+                </div>
+                <div>
+                  <p class="mb-1">Diamantes</p>
+                  <h3>38 <i class="bi bi-gem"></i></h3>
+                </div>
+                <div class="d-flex flex-column gap-2 align-items-center">
+            <div>
+                <a class="gradient-btn py-0 px-3 fs-6- fw-normal no-ajax" href="https://transportempiremanager.com/app-android-1/cumpara-diamante-rc.php">Top Up</a>
+            </div>
+            <div>
+                <a class="btn btn-success btn-sm bg-gradient rounded-5 py-0 px-2 fs-6- fw-normal no-ajax" href="https://transportempiremanager.com/app-android-1/functii-premium.php">👑 Funções</a>
+            </div>
+        </div> 
+              </div>
+              <div class="card-bottom">
+                <div class="d-flex flex-column align-items-center gap-2 stat-box">
+                  <div class="state-circle">
+                    <h6 class="mb-0">65.1k</h6>
+                  </div>
+                  <p>Viagens</p>
+                </div>
+                <div class="d-flex flex-column align-items-center gap-2 stat-box">
+                  <div class="state-circle">
+                    <h6 class="mb-0">110.9m</h6>
+                  </div>
+                  <p>Km</p>
+                </div>
+                <div class="d-flex flex-column align-items-center gap-2 stat-box">
+                  <div class="state-circle">
+                    <h6 class="mb-0">1b</h6>
+                  </div>
+                  <p>Exp</p>
+                </div>
+                <div class="d-flex flex-column align-items-center gap-2 stat-box">
+                  <div class="state-circle">
+                    <h6 class="mb-0">262</h6>
+                  </div>
+                  <p>Dias</p>
+                </div>
+              </div>
+
+               
+              <div class="card-bottom mt-0 pt-0">
+                <div class="d-flex flex-column align-items-center gap-2 stat-box">
+                  <div class="state-circle">
+                    <h6 class="mb-0">0</h6>
+                  </div>
+                  <p>Veículos</p>
+                </div>
+                <div class="d-flex flex-column align-items-center gap-2 stat-box">
+                  <div class="state-circle">
+                  <h6 class="mb-0">0</h6>
+                  </div>
+                  <p>Comboios</p>
+                </div>
+                <div class="d-flex flex-column align-items-center gap-2 stat-box">
+                  <div class="state-circle">
+                  <h6 class="mb-0">0</h6>
+                  </div>
+                  <p>Navios</p>
+                </div>
+                <div class="d-flex flex-column align-items-center gap-2 stat-box">
+                  <div class="state-circle">
+                  <h6 class="mb-0">1k</h6>
+                  </div>
+                  <p>Aviões</p>
+                </div>
+                <!----<div class="d-flex flex-column align-items-center gap-2 stat-box">
+                  <div class="state-circle">
+                  <h6 class="mb-0">137</h6>
+                  </div>
+                  <p>Ofertas</p>
+                </div>---->
+              </div>
+            </div>
+  
+          
+
+      <!----      <a href="mybets.html" class="profile-row mt-3 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/quest.png" alt="">
+                <p class="fw-500 mb-0">My Quest</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <div class="profile-row mt-3">
+              <a href="notifications.html" class="d-flex align-items-center gap-2 no-ajax">
+                <img src="assets/img/notification.png" alt="">
+                <p class="fw-500 mb-0">Notification</p>
+              </a>
+              <label class="switch">
+                <input type="checkbox" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+            <a href="#" class="profile-row mt-3">
+              <div class="d-flex align-items-center gap-2 no-ajax">
+                <img src="assets/img/prediction.png" alt="">
+                <p class="fw-500 mb-0">My Prediction</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <a href="#" class="profile-row mt-3">
+              <div class="d-flex align-items-center gap-2 no-ajax">
+                <img src="assets/img/exchange.png" alt="">
+                <p class="fw-500 mb-0">My Exchange History</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <a href="messages.html" class="profile-row mt-3 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/message.png" alt="">
+                <p class="fw-500 mb-0">Message</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <a href="invite.html" class="profile-row mt-3 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/invite-icon.png" alt="">
+                <p class="fw-500 mb-0">Invite Friends</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <a href="wallet.html" class="profile-row mt-3 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/wallet.png" alt="">
+                <p class="fw-500 mb-0">Wallet</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <a href="welcome.html" class="profile-row mt-3 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/language.png" alt="">
+                <p class="fw-500 mb-0">Language</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>---->
+                        <a href="https://transportempiremanager.com/app-android-1/limba.php" class="profile-row mt-2 no-ajax">
+              <div class="d-flex align-items-center gap-2" style="overflow: hidden;">
+                <img src="./7_files/language.png" alt="">
+                <p class="fw-500 mb-0 text-truncate" style="white-space: nowrap;">
+                  Language 🇷🇴🇬🇧🇩🇪🇵🇱🇪🇸🇫🇷🇵🇹🇮🇹🇭🇺🇧🇬🇸🇰🇨🇿🇸🇮🇭🇷🇳🇱🇱🇻🇪🇹🇱🇹🇬🇷🇩🇰🇮🇸🇸🇪🇫🇮🇳🇴
+                </p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a> 
+                        
+ 
+            <!-- Social media (2 coloane, perfect aliniat cu profile-row) -->
+<div class="mt-2 d-grid gap-2" style="grid-template-columns: 1fr 1fr;">
+  <a href="https://discord.gg/v8k8KkNhrn" target="_blank" class="profile-row no-ajax w-100">
+    <div class="d-flex align-items-center gap-2">
+      <img src="./7_files/discord.png" alt="">
+      <p class="fw-500 mb-0">Discord</p>
+    </div>
+    <i class="bi bi-chevron-right"></i>
+  </a>
+
+  <a href="https://www.youtube.com/@TransportEmpireManagerCOM?sub_confirmation=1" target="_blank" class="profile-row no-ajax w-100">
+    <div class="d-flex align-items-center gap-2">
+      <img src="./7_files/youtube.png" alt="">
+      <p class="fw-500 mb-0">YouTube</p>
+    </div>
+    <i class="bi bi-chevron-right"></i>
+  </a>
+
+  <a href="https://www.tiktok.com/@transportempiremanager" target="_blank" class="profile-row no-ajax w-100">
+    <div class="d-flex align-items-center gap-2">
+      <img src="./7_files/tiktok.png" alt="">
+      <p class="fw-500 mb-0">TikTok</p>
+    </div>
+    <i class="bi bi-chevron-right"></i>
+  </a>
+
+  <a href="https://www.instagram.com/transportempiremanager" target="_blank" class="profile-row no-ajax w-100">
+    <div class="d-flex align-items-center gap-2">
+      <img src="./7_files/instagram.png" alt="">
+      <p class="fw-500 mb-0">Instagram</p>
+    </div>
+    <i class="bi bi-chevron-right"></i>
+  </a>
+
+  <a href="https://www.facebook.com/transportempiremanager/" target="_blank" class="profile-row no-ajax w-100">
+    <div class="d-flex align-items-center gap-2">
+      <img src="./7_files/facebook.png" alt="">
+      <p class="fw-500 mb-0">Facebook</p>
+    </div>
+    <i class="bi bi-chevron-right"></i>
+  </a> 
+  
+                <a href="https://play.google.com/store/apps/details?id=transportempiremanager.com" target="_blank" class="profile-row no-ajax w-100">
+              <div class="d-flex align-items-center gap-2">
+                <img src="./7_files/playstore.png" alt="">
+                <p class="fw-500 mb-0">Play Store<!----Avalie na Play Store----></p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>  
+            
+             
+</div>
+            
+
+<!-----
+            <a href="https://discord.gg/aswsGMr6Sa" target="_blank" class="profile-row mt-2 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/feedback.png" alt="">
+                <p class="fw-500 mb-0">Vem para o Discord</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a> 
+            <a href="https://www.youtube.com/@TransportEmpireManagerCOM?sub_confirmation=1" target="_blank" class="profile-row mt-2 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/feedback.png" alt="">
+                <p class="fw-500 mb-0">Acompanhe no YouTube</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <a href="https://www.tiktok.com/@transportempiremanager" target="_blank" class="profile-row mt-2 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/feedback.png" alt="">
+                <p class="fw-500 mb-0">Novo no TikTok</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <a href="https://www.facebook.com/transportempiremanager/" target="_blank" class="profile-row mt-2 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="assets/img/feedback.png" alt="">
+                <p class="fw-500 mb-0">Curte-nos no Facebook</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>------>
+
+
+
+            <a href="https://transportempiremanager.com/app-android-1/referral.php" class="no-ajax">
+<div class="profile-row mt-2">
+  <div class="d-flex align-items-center gap-2">
+    <img src="./7_files/invite-icon.png" alt="">
+    <p class="fw-500 mb-0">Convidar jogadores</p>
+</div>
+  <div class="referral-badge text-light gradient-btn">
+    <span class="badge-diamond"><i class="bi bi-gem "></i></span>
+    <span class="badge-percent">+20%</span>
+  </div>
+</div>
+            </a>
+<style>
+  .referral-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px; 
+  border-radius: 15px;
+  padding: 5px 12px;
+  font-size: 14px;
+  
+  .bonus-percent {
+    color: #a78bfa;
+    font-weight: 600;
+  }
+}
+</style>
+
+
+            <a href="https://transportempiremanager.com/app-android-1/regulament-general.php" class="profile-row mt-2 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="./7_files/language.png" alt="">
+                <p class="fw-500 mb-0">Regulamento geral</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+
+
+            <a href="https://transportempiremanager.com/app-android-1/administreaza_bans.php" class="profile-row my-2 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="./7_files/terms.png" alt="">
+                <p class="fw-500 mb-0">Gerenciar usuários bloqueados</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            
+            <a href="https://transportempiremanager.com/app-android-1/support.php" class="profile-row mt-2 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="./7_files/message.png" alt="">
+                <p class="fw-500 mb-0">Suporte</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+
+            <a href="https://transportempiremanager.com/app-android-1/resetare-cont.php" class="profile-row my-2 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="./7_files/terms.png" alt="">
+                <p class="fw-500 mb-0 text-danger">Reinicialização de Conta</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <a href="https://transportempiremanager.com/app-android-1/stergere-cont.php" class="profile-row my-2 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="./7_files/terms.png" alt="">
+                <p class="fw-500 mb-0 text-danger">Eliminar Conta</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+            <a href="https://transportempiremanager.com/app-android-1/logout.php" class="profile-row my-2 no-ajax">
+              <div class="d-flex align-items-center gap-2">
+                <img src="./7_files/terms.png" alt="">
+                <p class="fw-500 mb-0">Sair</p>
+              </div>
+              <i class="bi bi-chevron-right"></i>
+            </a>
+
+            <div class="text-white-50 text-center pb-3 small">(c) 2024-2026 Transport Empire Manager</div>
+
+          </section>
+        </div>
+      </div>
+
+    </div>
+ 
+
+
+
+<!----
+    <div class="mb-3 rounded p-2" style="background-color: #181c34;">
+
+    <div class="row m-0 p-0">
+    <div class="col m-0 p-0 text-start">
+      <i class="bi bi-chat-dots-fill"></i> Chat
+    </div>
+    <div class="col m-0 p-0">
+       
+    </div>
+    <div class="col m-0 p-0 text-end">
+    <i class="bi bi-bell-fill"></i> Notificari
+    </div>
+  </div>  
+    
+</div>
+--->
+    <h2 class="fw-500 mb-3"><a href="https://transportempiremanager.com/app-android-1/administreaza-avioane.php?tip=avioane&amp;id=288780#" onclick="history.back(); return false;" style="background-color:#2d325a;" class="p-1 rounded"><i class="bi bi-caret-left-fill"></i></a> Gerir avião    </h2>
+
+    <div class="d-flex flex-column gap-3">
+                                                    <div class="avioane-card">
+                    
+    <style>
+        .cargo-emoji-bg {
+    position: absolute;
+    top: -20px;
+    right: -15px;
+    font-size: 48px;
+    opacity: 0.4;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    transform: rotate(-10deg);
+}
+.avioane-card {
+    position: relative;
+    overflow: hidden;
+}
+
+     </style>              
+<div class="cargo-emoji-bg">
+    🙋🏻‍♂️</div>
+              
+                
+                
+                
+                <div class="d-flex align-items-center" style="min-height: 100px;">
+    <img width="100" src="./7_files/avioane14.png" class="me-2">
+    <h5 class="mb-0 ms-2">VIP AV700<br><span class="fs-4 fw-bold"><span style="color: gold;">★</span><span style="color: gold;">★</span><span style="color: gold;">★</span><span style="color: gold;">★</span><span style="color: gold;">★</span> <a href="https://transportempiremanager.com/app-android-1/gestioneaza-avioane.php?id_avioane=288780" class="btn btn-warning bg-gradient btn-sm ms-1 align-middle" style="--bs-btn-padding-y: 0.1rem; --bs-btn-padding-x: 0.3rem; --bs-btn-font-size: 0.5rem; --bs-btn-border-radius: 0.1rem;">
+                Despachante</a><br>
+
+<span class="fs-5 fw-lighter align-middle">
+    <span class="bg-white text-dark px-1 rounded-1 border-danger border-start border-5 d-inline-block text-center align-middle">
+        T60636</span> <span class="fs-6 ms-1"><a href="https://transportempiremanager.com/app-android-1/administreaza-avioane.php?tip=avioane&amp;id=288780#reinmatriculare"><i class="bi bi-pencil-square" style="font-size: 75%;"></i></a></span>
+</span>
+
+
+
+
+
+        </span></h5>
+</div> 
+
+
+
+<div class="status-bar unified mt-2">
+    <span class="status-emoji">✈️</span>
+    <span class="status-text">
+    Estado do avião:   
+    Disponível    </span>    <a href="https://transportempiremanager.com/app-android-1/preia-cursa-avioane.php?id_avioane=288780&amp;oras=Reykjavik&amp;tip_marfa=persoane" class="btn btn-success btn-sm bg-gradient">
+       Assumir <i class="bi bi-send"></i>
+    </a>
+
+</div>
+
+ 
+
+
+
+<div class="avioane-row">
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">📅</span> Data de Aquisição<br>
+            2026-05-27        </p>
+    </div>
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">⌛</span> Dias de Antiguidade<br>
+            41 dias        </p>
+    </div>
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">💰</span> Valor de Aquisição<br>
+            50000000€        </p>
+    </div>
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">📉</span> Valor Atual<br>
+            27552400€        </p>
+    </div>
+</div>
+
+<div class="mt-3 mb-2"><!----    <form method="post" action="vinde-avioane.php">
+    <input type="hidden" name="id_avioane" value="288780">
+    <div class="sell-container">
+        <div class="sell-left">
+            <button type="submit" class="sell-button bg-gradient">
+                Vinde avioane
+            </button>
+        </div>
+        <div class="sell-right">
+            +27552400 &#8364;	
+        </div>
+    </div>
+</form>---->
+<!-- Modal vinde -->
+<div class="modal fade" id="vindeauto" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content  text-light" style="background-color: #2d325a;">
+      <div class="modal-header pt-2 pb-1 ">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Vender T60636        </h1>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+   <div class="modal-footer--- ps-3 pe-3 pb-3 pt-3"> 
+
+   <form method="post" action="https://transportempiremanager.com/app-android-1/vinde-avioane.php">
+    <input type="hidden" name="id_avioane" value="288780">
+
+Deseja vender este avião por 27552400€?<br><br>
+
+      
+    <div class="d-grid gap-2"><button type="submit" class="btn btn-danger bg-gradient">
+    🛒 Vender
+            </button></div>
+
+ 
+</form>
+
+      </div>
+    </div>
+  </div>
+</div><!-- end Modal vinde -->
+
+
+
+    <div class="sell-container">
+        <div class="sell-left">
+        <button type="submit" class="sell-button bg-gradient" data-bs-toggle="modal" data-bs-target="#vindeauto">
+        Vender avião
+            </button>
+        </div>
+        <div class="sell-right">
+            +27552400 €	
+        </div>
+    </div>
+
+
+</div>
+
+
+                </div> 
+                
+                
+                
+                
+                
+                
+                
+                
+                     
+     
+     <h5 class="fw-500 mb-0">🛰️ Geolocalização</h5>
+                
+               <div class="avioane-card"> <div class="row" style="border-bottom: #d4ddf4 1px dashed">
+        <div class="col-12"><p class="avioane-item"><span class="attribute-text text-start">📍<a href="https://transportempiremanager.com/app-android-1/orase.php?nume_oras=Reykjavik">Reykjavik</a></span></p></div> 
+      </div></div>
+
+       
+                
+                
+                
+                
+                
+                
+                
+                
+<h5 class="fw-500 mb-0">🔧 Dados técnicos</h5>
+<div class="avioane-card">
+
+
+<div class="avioane-row ">
+    <!-- Secțiunea de Date Tehnice -->
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">⚙️</span> Capacidade<br>
+            50 Pessoas        </p>
+    </div>
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">⛽</span> Consumo<br>
+            300 l/100 Km        </p>
+    </div>
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">💧</span> Combustível<br>
+            60000.0 / 60000.0 l        </p>
+    </div>
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">🛣️</span> Km percorridos<br>
+            155595.0 Km        </p>
+    </div> 
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">🚀</span> Velocidade máxima<br>
+            420 km/h        </p>
+    </div>
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">🛠️</span> Grau de desgaste<br>
+            0.00%
+        </p>
+    </div>
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">🧬</span> Geração<br>
+            05-2026        </p>
+    </div>
+    <div class="avioane-col">
+    <p class="avioane-item">
+        <span class="avioane-emoji">🙋🏻‍♂️</span> Tipo de carga<br>
+        Passageiros    </p>
+    </div>
+</div>
+
+
+</div>    <h5 class="fw-500 mb-0 mt-0">👨🏻‍✈️ Tripulação do avião</h5>
+<div class="avioane-card">
+
+<!-- Secțiunea de Informații despre Șofer -->
+<div class="avioane-row">
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">🤑</span>Salário do pessoal <br>
+            42000.00 €/Dia        </p>
+    </div>
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="avioane-emoji">😴</span> Nível de energia do pessoal  <br>
+            52.72%
+        </p>
+    </div>
+</div>
+
+
+
+</div>  
+
+
+
+
+
+
+
+
+
+
+
+<h5 class="fw-500 mb-0">⚡ Desempenho</h5>
+<div class="avioane-card">
+
+
+
+
+
+
+<div class="avioane-row">
+    <!-- Viteza Maximă -->
+    <div class="avioane-col">
+        <p class="avioane-item">
+        <span class="attribute-text">Velocidade Máxima</span>
+            <span class="attribute-stars">
+                <span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span>            </span>
+        </p>
+    </div>
+
+    <!-- Fiabilitate -->
+    <div class="avioane-col">
+        <p class="avioane-item">
+        <span class="attribute-text">Fiabilidade</span>
+            <span class="attribute-stars">
+                <span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star green">★</span><span class="star grey">★</span><span class="star grey">★</span><span class="star grey">★</span><span class="star grey">★</span>            </span>
+        </p>
+    </div>
+
+    <!-- Consum -->
+    <div class="avioane-col">
+        <p class="avioane-item">
+        <span class="attribute-text">Consumo</span>
+            <span class="attribute-stars">
+                <span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star gold">★</span><span class="star green">★</span><span class="star grey">★</span><span class="star grey">★</span>            </span>
+        </p>
+    </div>
+
+    <!-- Salariu Șofer 
+    <div class="avioane-col">
+        <p class="avioane-item">
+            <span class="attribute-text">Salariu Șofer</span>
+            <span class="attribute-stars">
+                <span class="star gold">&#9733;</span><span class="star gold">&#9733;</span><span class="star gold">&#9733;</span><span class="star gold">&#9733;</span><span class="star gold">&#9733;</span><span class="star gold">&#9733;</span><span class="star gold">&#9733;</span><span class="star gold">&#9733;</span><span class="star gold">&#9733;</span><span class="star gold">&#9733;</span>            </span>
+        </p>
+    </div>-->
+</div>
+
+
+
+
+
+            <div class="d-grid gap-2 mt-3">
+        <button class="btn btn-secondary btn-sm bg-gradient" disabled="">Nível máximo alcançado</button>
+        </div>
+    
+
+
+<!----
+                    <p>Capacitate maximă: 50 persoane</p>
+                    <p>Consum combustibil: 300 litri/100 km</p>
+                    <p>Combustibil: 60000.0 / 60000.0 litri</p> 
+                    <p>Kilometri parcurși: 155595.0 km</p>
+                    <p>Nivel avioane: 5</p>
+                    <p>Viteză Maxima: 420 km/h</p>
+                    plus urmatoarele: salariu_sofer, nivel_oboseala (nivelul de oboseala al soferului), grad_uzura (gradul de uzura al avioaneui), 
+---->
+                    <!----<div class="avioane-buttons">
+                   
+                                                    <a href="preia-cursa.php?id_avioane=288780&oras=Reykjavik&tip_marfa=persoane" class="btn btn-success btn-sm mb-1">Preia Cursă <i class="bi bi-send"></i></a>
+                            <form method="post" action="vinde-avioane.php">
+                                <input type="hidden" name="id_avioane" value="288780">
+                                <button type="submit" class="btn btn-danger btn-sm mb-1">Vinde avioane (27552400 EUR)</button>
+                            </form>
+                                                                        </div>---->
+                </div>
+
+
+
+
+
+
+
+
+
+<h5 class="fw-500 mb-0 mt-0" id="reinmatriculare">📑 Reinscrição de matrícula</h5>
+<div class="avioane-card">
+ 
+        <div class="avioane-row">
+            <div class="avioane-col">
+
+
+
+<!-- Buton pentru deschiderea modalului --><div class="d-grid gap-2 mt-1">
+<button type="button" class="btn btn-warning btn-sm bg-gradient shadow" data-bs-toggle="modal" data-bs-target="#reinmatriculareModal288780">
+Reinscreva T60636</button></div>
+<p class="small mt-2 ">Aviso: veículos com matrículas obscenas podem ser confiscados!</p>
+
+<!-- Modal pentru reinmatriculare -->
+<div class="modal fade" id="reinmatriculareModal288780" tabindex="-1" aria-labelledby="reinmatriculareLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content text-light" style="background-color: #2d325a;">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="reinmatriculareLabel">Reinscreva Veículo        </h1>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+
+      
+
+          <!-- Preview live -->
+          <div class="mt-2 mb-4 text-center">
+            <span class="fs-1 fw-lighter align-middle">
+              <span class="bg-white text-dark px-1 rounded-1 border-danger border-start border-5 align-middle" id="previewInmatriculare288780">
+                T60636              </span>
+            </span>
+          </div>
+
+
+        <form method="post" action="https://transportempiremanager.com/app-android-1/reinmatriculeaza-avioane.php">
+          <input type="hidden" name="id_avioane" value="288780">
+          
+          <div class="mb-3">
+            <label for="numarInmatriculare" class="form-label">Insira o novo número de matrícula:            <br><small>(mín. 3 e máx. 20 caracteres)            </small></label>
+            <input type="text" class="form-control" id="numarInmatriculare288780" name="numar_inmatriculare" maxlength="20" required="" oninput="this.value = this.value.replace(/[^a-zA-Z0-9\-\s]/g, &#39;&#39;);">
+          </div>
+
+          <div class="mt-4 d-grid mb-2">
+            <button type="submit" class="btn btn-warning">Confirmar (1 <i class="bi bi-gem"></i>)</button>
+          </div>
+ 
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JavaScript pentru actualizarea preview-ului -->
+<script>
+document.getElementById("numarInmatriculare288780").addEventListener("input", function() {
+    // Conversie la majuscule, filtrare și limitare la 20 de caractere
+    let input = this.value.toUpperCase().replace(/[^A-Z0-9\-\s]/g, '').substring(0, 20);
+    this.value = input;
+
+    let preview = document.getElementById("previewInmatriculare288780");
+    preview.textContent = input || "T60636";
+
+    // Verificare lungime minimă
+    let submitBtn = document.getElementById("submitBtn288780");
+    if (input.length < 3) {
+        submitBtn.disabled = true;
+        preview.innerHTML += " <span class='text-danger'>Mínimo 3 caracteres!</span>";
+    } else {
+        submitBtn.disabled = false;
+    }
+});
+</script>
+
+
+            </div>
+        </div>
+</div> 
+
+
+
+
+
+
+
+
+
+
+                        </div>
+
+  </section>
+
+
+
+
+ 
+<!-- Modal PuncteC -->
+<div class="modal fade" id="modalPuncteC" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-content text-light border-secondary" style="background-color: #202442; box-shadow: 0 0 50px rgba(0,0,0,0.7); border-radius: 12px;">
+      <div class="modal-header pt-2 pb-1">
+        <h1 class="modal-title fs-5">Moedas de Merito</h1>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body text-center">
+        <div style="font-size:64px;animation:spin 3s linear infinite">🪙</div>
+        <h3 class="fw-bold text-warning mt-2">8 🪙</h3>
+        <p class="text-secondary mt-3 mb-2">Uma moeda especial concedida por atividade e desempenho.</p>
+        <div class="rounded-3 p-3 text-start" style="background:rgba(0,0,0,0.25)">
+          <p class="fw-bold mb-2">Como obter moedas:</p>
+          <p class="mb-2">🎁 Presente diario (Daily Gift)</p>
+          <p class="mb-2">🏆 Participacao em campanhas</p>
+          <p class="mb-0">🏢 Contribuicao em projetos corporativos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<style>@keyframes spin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}</style> 
+
+
+
+  
+  <!-- JS file links -->
+  <script src="./7_files/bootstrap.min.js.download"></script>
+  <script src="./7_files/swiper.min.js.download"></script>
+  <script src="./7_files/main.js.download"></script>
+
+ 
+
+
+
+
+<div id="tem-preloader"><img src="./7_files/preload.png" alt=""><div class="text">LOADING...</div></div><div id="tem-loader"><div class="bar"></div></div><div id="tem-offline">📵 Offline</div><div id="tem-syncing"><div class="spinner"></div><span>Loading...</span></div><div id="tem-toast"></div></body></html>

@@ -1,0 +1,16 @@
+curl ^"https://transportempiremanager.com/app-android-1/upgrade-avioane.php^" ^
+  -H ^"accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7^" ^
+  -H ^"accept-language: en-GB,en;q=0.9,en-US;q=0.8,pt-BR;q=0.7,pt;q=0.6^" ^
+  -H ^"cache-control: max-age=0^" ^
+  -H ^"content-type: application/x-www-form-urlencoded^" ^
+  -b ^"_tt_enable_cookie=1; _ttp=01KSW7BJ2KD0BAVMR89VRMQ1HW_.tt.1; ultima_pagina_vehicule=4; PHPSESSID=e348380ec066a878fa88a4114796b678; uuid=17f1c84550b1a474; temkey1=7ae35cba8a25eee3; ttcsid=1783463706821::3N_wWsjhWgHRb_Isypz3.4.1783466698793.0::1.2962304.2962773::2991966.45.914.1119::2980684.45.605; ttcsid_D4PG04BC77U0596TK000=1783463706821::mG3gNKNYwYVDLWw31HK2.4.1783466698793.1^" ^
+  -H ^"origin: https://transportempiremanager.com^" ^
+  -H ^"priority: u=0, i^" ^
+  -H ^"referer: https://transportempiremanager.com/app-android-1/administreaza-avioane.php?tip=avioane^&id=288780^" ^
+  -H ^"sec-fetch-dest: document^" ^
+  -H ^"sec-fetch-mode: navigate^" ^
+  -H ^"sec-fetch-site: same-origin^" ^
+  -H ^"sec-fetch-user: ?1^" ^
+  -H ^"upgrade-insecure-requests: 1^" ^
+  -H ^"user-agent: tem-android-15^" ^
+  --data-raw ^"id_avioane=288780^&nivel_actual=1^&metoda_plata=bani^"

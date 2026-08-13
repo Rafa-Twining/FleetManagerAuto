@@ -1,0 +1,14 @@
+[project]
+name = "fleet_manager"
+version = "1.0.0"
+description = "Fleet manager"
+dependencies = [
+  "flet==0.85.1",
+  "requests==2.33.1",
+  "beautifulsoup4==4.14.3",
+]
+
+[tool.flet]
+product = "Fleet manager"
+company = "Fleet manager"
+copyright = "Copyright (C) 2026 Fleet manager"

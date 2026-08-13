@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Flet build output
+build/
+
+# Local runtime config (credentials / route settings)
+route_settings.json
+
+# Local editor/agent state
+.claude/settings.local.json
+
+# Local stats history (stats_store cai para o CWD se nao conseguir a home)
+stats.jsonl
+stats_hourly.json
+*.tmp

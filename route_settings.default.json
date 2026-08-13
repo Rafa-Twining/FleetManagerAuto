@@ -1,0 +1,12 @@
+{
+  "ships": {
+    "passengers": "25000",
+    "km": "0.75",
+    "profit": "1500000"
+  },
+  "planes": {
+    "passengers": "45",
+    "km": "0",
+    "profit": "1000000"
+  }
+}

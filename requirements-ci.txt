@@ -1,0 +1,5 @@
+# Dependencias do runner headless (run_headless.py / GitHub Actions).
+# Subconjunto de requirements.txt sem flet: transport_bot.py so precisa de
+# requests + beautifulsoup4, e instalar a GUI no runner era peso a mais.
+requests==2.33.1
+beautifulsoup4==4.14.3

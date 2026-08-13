@@ -1,0 +1,2 @@
+﻿dependency_overrides:
+  shared_preferences_android: 2.2.1
