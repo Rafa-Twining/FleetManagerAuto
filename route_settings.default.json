@@ -6,7 +6,7 @@
   },
   "planes": {
     "passengers": "45",
-    "km": "0",
-    "profit": "1000000"
+    "km": "0.7",
+    "profit": "500000"
   }
 }
