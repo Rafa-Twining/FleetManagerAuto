@@ -1,23 +1,23 @@
 name: Fleet Bot
 
 on:
-  schedule:
-    # O cron do GitHub Actions e sempre UTC, nao aceita fuso horario.
-    # Verao  (WEST, UTC+1): corre as 08,10,12,14,16,18,20,22 locais.
-    # Inverno (WET, UTC+0): corre as 07,09,11,13,15,17,19,21 locais.
-    - cron: '50 * * * *'
-  workflow_dispatch:        # permite correr a qualquer momento pelo separador Actions
+  repository_dispatch:
+    types: [fleet-bot-hourly]
+
+  workflow_dispatch:
 
 concurrency:
   group: fleet-bot
-  cancel-in-progress: false # nunca duas execucoes em simultaneo sobre a mesma conta
+  cancel-in-progress: false
 
 jobs:
   run:
     runs-on: ubuntu-latest
+
     env:
-      PYTHONIOENCODING: utf-8   # os logs do bot tem acentos
+      PYTHONIOENCODING: utf-8
       PYTHONUNBUFFERED: '1'
+
     steps:
       - uses: actions/checkout@v4
 
@@ -30,7 +30,6 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements-ci.txt
 
-      # RETOMAR GERAL -> DESCARREGAR GERAL -> ROTAS GERAIS, navios antes de avioes.
       - name: Correr o bot
         env:
           UUID: ${{ secrets.UUID }}
