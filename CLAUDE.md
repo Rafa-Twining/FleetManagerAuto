@@ -18,6 +18,8 @@ labels; the game's own endpoints and query values are in Romanian (`oprit`, `aju
 pip install -r requirements.txt   # deps: flet, requests, beautifulsoup4
 flet run main.py                  # run the GUI app (entry point is main.py -> ft.app(main))
 flet build apk                    # package as Android APK (output: build/apk/fleet_manager.apk)
+python tests/test_rotas.py        # route parsing/selection, login and headless result tests
+python diagnostico.py             # read-only: compare live routes with the configured limits
 python tests/test_parsing.py      # regression tests for HTML/number parsing (no framework, plain asserts)
 ```
 
@@ -28,7 +30,7 @@ saved copy of `gestioneaza-avioane.php`. Project metadata lives in `pyproject.to
 
 ## Architecture
 
-**Two modules, strict separation of concerns:**
+**Engine and GUI, strict separation of concerns:**
 
 - `transport_bot.py` — the automation engine. Stateless-looking functions that all take a
   `log_func(message, level)` callback (and often a `progress_func(current, total, detail)`
@@ -36,6 +38,14 @@ saved copy of `gestioneaza-avioane.php`. Project metadata lives in `pyproject.to
   module-level global counters (`get_total_ships`, `get_total_ongoing`, `get_total_stopped`,
   etc.) that are mutated in place by the counting functions, and a global
   `abort_event` (`threading.Event`) used as the cancellation signal for every long operation.
+- `rotas.py` — pure parsing/ranking of route-option cards (no network, no UI). Each card is
+  parsed in isolation so fields of two routes can never be mixed; it also reports *why* the best
+  refused route failed (`passageiros`, `€/km`, `lucro`). Routes are ranked by profit per hour,
+  rounded up to the hourly run (`CICLO_MINUTOS`), not by €/km. Planes in one city see identical
+  routes, so `_RotasPorCidade` reads the page once per city (ships: unverified, one read each).
+- `run_headless.py` — GitHub Actions runner. Exits 1 when vehicles are available but none got a
+  route, so an idle fleet is never reported as a green run.
+- `diagnostico.py` — read-only check of live route pages against the configured limits.
 - `main.py` — the Flet GUI. Builds the widget tree, wires buttons to `transport_bot`
   functions, and manages concurrency.
 
@@ -56,8 +66,8 @@ helpers touch `ft` controls.
 over the same per-vehicle functions.
 
 **Auth / scraping flow:** `fazer_login` sets a hardcoded `uuid` cookie, GETs `login.php` to
-scrape the `csrf_token`, POSTs credentials, then confirms by checking for "Sair" on
-`home13.php`. The `uuid` (`UUID_VAL`) is appended to nearly every game URL. Sessions expire;
+scrape the `csrf_token`, POSTs credentials, then confirms that the
+`temkey1` cookie was set (`home13.php` is served blank, at the same URL, when logged out). The `uuid` (`UUID_VAL`) is appended to nearly every game URL. Sessions expire;
 functions detect this by checking `"login.php" in res.url` after a request and bail out.
 
 **Scraping is regex-first, BeautifulSoup-second.** HTML is parsed with `re.findall` over

@@ -14,6 +14,9 @@ route_settings.json
 # Local editor/agent state
 .claude/settings.local.json
 
+# Paginas guardadas por diagnostico.py (dados da conta)
+diagnostico_saida/
+
 # Local stats history (stats_store cai para o CWD se nao conseguir a home)
 stats.jsonl
 stats_hourly.json

@@ -7,7 +7,8 @@ Nao importa main.py de proposito -- main.py importa flet, que o runner nao tem
 nem precisa. So transport_bot (requests + bs4) e route_config sao usados.
 
 Uso: python run_headless.py
-Saida: 0 se tudo correu, 1 se o login falhou ou alguma accao rebentou.
+Saida: 0 se tudo correu, 1 se o login falhou, alguma accao rebentou ou nenhum
+veiculo disponivel recebeu rota.
 """
 import sys
 import time
@@ -52,6 +53,17 @@ SEQUENCIA = [
 ]
 
 
+def resultado_falhou(resumo):
+    """True se a accao correu mal sem levantar excepcao.
+
+    Havia veiculos disponiveis e nenhum recebeu rota: durante duas
+    semanas isso deu sempre verde, com a frota inteira parada.
+    """
+    if resumo is None:
+        return False
+    return resumo.erro or (resumo.sem_rota > 0 and resumo.atribuidas == 0)
+
+
 def main():
     log("=== FLEET MANAGER (headless) ===")
 
@@ -76,7 +88,9 @@ def main():
 
             log(f"--- {nome_accao} / {nome_veiculo} ---")
             try:
-                executar()
+                if resultado_falhou(executar()):
+                    houve_erro = True
+                    log(f"{nome_accao} / {nome_veiculo}: nenhuma rota atribuida ou erro.", "red")
             except Exception as erro:
                 # Uma accao falhada nao pode impedir as restantes de correr; o
                 # job e que fica vermelho no fim.

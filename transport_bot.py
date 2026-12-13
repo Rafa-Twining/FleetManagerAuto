@@ -5,8 +5,11 @@ import threading
 import urllib.parse
 import time
 import unicodedata
+from typing import NamedTuple
+
 from bs4 import BeautifulSoup
 
+import rotas
 import stats_store
 
 uuid = os.environ["UUID"]
@@ -157,10 +160,12 @@ def fazer_login(log_func):
         # 3. Validar na Home
         res_home = session.get(url_home, headers=HEADERS, timeout=10)
         
-        if "Sair" in res_home.text or "home13.php" in res_home.url:
+        # Sem sessao, o jogo devolve home13.php em branco no mesmo URL, por isso
+        # o URL nao prova nada: o cookie temkey1 so existe depois do login.
+        # O valor nunca vai para o log -- os logs do Actions sao publicos.
+        if session.cookies.get("temkey1") and "login.php" not in res_home.url:
             lucro_descarregado_total = 0
-            tk = session.cookies.get("temkey1")
-            log_func(f"SUCESSO! Chave capturada: {tk[:8]}...", "green")
+            log_func("SUCESSO! Sessao iniciada.", "green")
             return True
         else:
             log_func("[X] Falha no login.", "red")
@@ -532,323 +537,239 @@ def retomar_rota_avioes(log_func, progress_func=None):
     except Exception as e:
         log_func(f"\n[X] Erro inesperado: {e}", "red")
 
-_PADRAO_CARD_ROTA = re.compile(
-    r'data-pret_pe_km="([\d.]+)"'
-    r'.*?data-castig="(\d+)"'
-    r'.*?bi-signpost"></i>\s*([^<]+)'
-    r'.*?bi-box2"></i>\s*(\d+)'
-    r'.*?name="id_cursa" value="(\d+)"'
-    r'.*?name="distanta" value="(\d+)"',
-    re.DOTALL,
-)
-
-
 def _selecionar_melhor_opcao(html, min_passageiros, min_lucro_km, min_lucro_rota):
-    """Parse route-option cards from a preia-cursa-*.php response and pick the
-    best one. Shared by selecionar_melhor_rota_elite (ships) and
-    selecionar_melhor_rota_avioes (planes) -- the card markup and ranking
-    logic are identical, only the confirm-request field name differs.
+    """(melhor, tinha_cards) -- atalho sobre rotas.avaliar()."""
+    avaliacao = rotas.avaliar(html, rotas.Limites(min_passageiros, min_lucro_km, min_lucro_rota))
+    return avaliacao.melhor, avaliacao.total_cards > 0
 
-    A card is an "evento" (🎪) when the emoji appears in its destination/
-    route name, matching the user's own description ("o emoji esta no nome
-    do evento"). Events are accepted even below min_passageiros/min_lucro_km/
-    min_lucro_rota and always outrank non-event cards; among cards of equal
-    priority, highest €/km wins, then highest profit.
 
-    Returns (melhor, tinha_cards): melhor is the best option dict or None if
-    no card qualified; tinha_cards is True if at least one card was found on
-    the page at all (used by callers to log "no valid route" only when there
-    really were cards to evaluate, vs. an empty/unparseable page).
-    """
-    tinha_cards = False
-    opcoes_validas = []
+MAX_PAGINAS = 50
+# Veiculos servidos por cada leitura das rotas de uma cidade antes de a repetir.
+MAX_USOS_CIDADE = 25
+PAUSA_PEDIDOS = 0.3
 
-    for match in _PADRAO_CARD_ROTA.finditer(html):
-        tinha_cards = True
-        p_km = float(match.group(1))
-        ganho = int(match.group(2))
-        destino = match.group(3)
-        passagens = int(match.group(4))
-        id_cursa = match.group(5)
-        dist = match.group(6)
-        evento = "🎪" in destino
 
-        dentro_dos_minimos = (
-            passagens >= min_passageiros
-            and p_km >= min_lucro_km
-            and ganho >= min_lucro_rota
+class ResumoRotas(NamedTuple):
+    """Resultado de uma passagem de atribuicao de rotas."""
+    atribuidas: int = 0
+    sem_rota: int = 0    # recusadas, pagina vazia ou confirmacao falhada
+    ilegiveis: int = 0   # veiculos cuja pagina tinha cards impossiveis de ler
+    erro: bool = False
+
+
+class _TipoVeiculo(NamedTuple):
+    chave: str
+    nome: str
+    emoji: str
+    plural: str
+    recurso: str         # sufixo dos endpoints: gestioneaza-<recurso>.php
+    campos_id: tuple     # nomes possiveis do campo de id, por ordem
+    rotas_por_cidade: bool  # todos os veiculos de uma cidade veem as mesmas rotas
+
+
+_NAVIOS = _TipoVeiculo("ships", "Navio", "🛳️", "navios", "nave", ("id_nave",), False)
+_AVIOES = _TipoVeiculo("planes", "Aviao", "✈️", "avioes", "avioane", ("id_avioane", "id_avion"), True)
+
+
+def _veiculos_disponiveis(tipo, html):
+    """(campo_id, {id: cidade}) dos veiculos com link para escolher rota."""
+    for campo in tipo.campos_id:
+        encontrados = re.findall(
+            rf'preia-cursa-{tipo.recurso}\.php\?{campo}=(\d+)&(?:amp;)?oras=([^&"\'\s]+)', html
         )
-        if evento or dentro_dos_minimos:
-            opcoes_validas.append({
-                "p_km": p_km,
-                "ganho": ganho,
-                "destino": destino,
-                "pass": passagens,
-                "id_cursa": id_cursa,
-                "dist": dist,
-                "evento": evento,
-            })
+        if encontrados:
+            return campo, dict(encontrados)
+    return tipo.campos_id[0], {}
 
-    if not opcoes_validas:
-        return None, tinha_cards
 
-    melhor = sorted(
-        opcoes_validas,
-        key=lambda x: (x["evento"], x["p_km"], x["ganho"]),
-        reverse=True,
-    )[0]
-    return melhor, tinha_cards
+def _confirmar_rota(tipo, campo_id, vid, rota):
+    resposta = session.post(
+        f"{BASE_URL}/confirma-cursa-{tipo.recurso}.php?uuid={UUID_VAL}",
+        headers=HEADERS,
+        files={
+            campo_id: (None, str(vid)),
+            "id_cursa": (None, rota["id_cursa"]),
+            "distanta": (None, rota["dist"]),
+            "pret_pe_km": (None, str(rota["p_km"])),
+            "castig_potential": (None, str(rota["ganho"])),
+        },
+        timeout=10,
+    )
+    return resposta.status_code == 200 and "login.php" not in resposta.url
+
+
+def _descrever_rota(rota):
+    return f"{rota['p_km']:.2f}€/km | {rota['pass']} pass. | {formatar_euros(rota['ganho'])}"
+
+
+class _RotasPorCidade:
+    """Le a pagina de rotas uma vez por cidade em vez de uma vez por aviao.
+
+    Verificado em paginas reais (2026-12-13): avioes na mesma cidade recebem
+    exactamente as mesmas rotas, com os mesmos id_cursa. Assume capacidades
+    iguais: os 10 avioes vistos tinham todos 50 lugares. Para os
+    navios nao foi verificado, por isso continuam a ler uma pagina cada um.
+    """
+
+    def __init__(self, tipo, limites, log_func):
+        self._tipo = tipo
+        self._limites = limites
+        self._log = log_func
+        self._lidas = {}   # cidade -> (avaliacao, usos)
+
+    def obter(self, campo_id, vid, cidade):
+        avaliacao, usos = self._lidas.get(cidade, (None, MAX_USOS_CIDADE))
+        if usos >= MAX_USOS_CIDADE or not self._tipo.rotas_por_cidade:
+            avaliacao, usos = self._ler(campo_id, vid, cidade), 0
+        self._lidas[cidade] = (avaliacao, usos + 1)
+        return avaliacao
+
+    def esquecer(self, cidade=None):
+        if cidade is None:
+            self._lidas = {}
+        else:
+            self._lidas.pop(cidade, None)
+
+    def _ler(self, campo_id, vid, cidade):
+        res = session.get(
+            f"{BASE_URL}/preia-cursa-{self._tipo.recurso}.php?"
+            f"{campo_id}={vid}&oras={cidade}&tip_marfa=persoane&uuid={UUID_VAL}",
+            headers=HEADERS,
+            timeout=15,
+        )
+        time.sleep(PAUSA_PEDIDOS)
+        avaliacao = rotas.avaliar(res.text, self._limites)
+        local = urllib.parse.unquote_plus(cidade)
+        if avaliacao.recusada:
+            self._log(
+                f"[{self._tipo.emoji}] {local}: Recusada {_descrever_rota(avaliacao.recusada)}"
+                f" -> abaixo do minimo: {', '.join(avaliacao.motivos)}",
+                "white",
+            )
+        elif avaliacao.ilegiveis and not avaliacao.melhor:
+            self._log(f"[X] {local}: {avaliacao.ilegiveis} rotas ilegiveis (o site mudou?)", "red")
+        return avaliacao
+
+
+def _atribuir_rota(tipo, campo_id, vid, rota, log_func):
+    rotulo = f"{tipo.nome}: {str(vid):<8}"
+    if not _confirmar_rota(tipo, campo_id, vid, rota):
+        log_func(f"    [X] Falha ao confirmar rota: {rotulo}", "red")
+        return False
+
+    log_func(
+        f"[{'🎪' if rota['evento'] else tipo.emoji}] {rotulo} | "
+        f"{rota['p_km']:.2f} €/km | Lucro: {formatar_euros(rota['ganho'])}"
+        + (" | EVENTO" if rota["evento"] else ""),
+        "white",
+    )
+    stats_store.record_route_accepted(
+        tipo.chave, rota["p_km"], rota["ganho"], rota["destino"].replace("+", " "), rota["evento"]
+    )
+    return True
+
+
+def _resumir_rotas(tipo, avaliacoes, atribuidas, erro, log_func):
+    resumo = ResumoRotas(
+        atribuidas=atribuidas,
+        sem_rota=len(avaliacoes) - atribuidas,
+        ilegiveis=sum(1 for a in avaliacoes if a.ilegiveis),
+        erro=erro,
+    )
+    log_func(
+        f"\n[i] RESUMO {tipo.plural}: {resumo.atribuidas} atribuidas | {resumo.sem_rota} sem rota"
+        f" | {resumo.ilegiveis} com rotas ilegiveis",
+        "white",
+    )
+    com_rota = [a for a in avaliacoes if a.recusada]
+    if com_rota:
+        motivos = rotas.contar_motivos(com_rota).most_common()
+        melhor = max((a.recusada for a in com_rota), key=lambda r: r["p_km"])
+        log_func("    Motivos: " + ", ".join(f"{m} ({n})" for m, n in motivos), "warning")
+        log_func(f"    Melhor recusada: {_descrever_rota(melhor)}", "warning")
+    return resumo
+
+
+def _selecionar_rotas(tipo, log_func, limites, progress_func=None):
+    abort_event.clear()
+    log_func(
+        f"REQUISITOS [{tipo.emoji}]: Min {limites.passageiros} Pass. | "
+        f"Min {limites.km:.2f}€/km | Min lucro {formatar_euros(limites.lucro)}",
+        "white",
+    )
+    pagina = 1
+    erro = False
+    # Cada veiculo e tratado uma so vez por passagem, mesmo que o jogo responda
+    # 200 e o deixe na lista -- senao a mesma pagina repetia-se para sempre.
+    tratados = set()
+    atribuidos = set()
+    avaliacoes = []
+    cidades = _RotasPorCidade(tipo, limites, log_func)
+
+    try:
+        while pagina <= MAX_PAGINAS:
+            res = session.get(
+                f"{BASE_URL}/gestioneaza-{tipo.recurso}.php?page={pagina}&status=disponibil&uuid={UUID_VAL}",
+                headers=HEADERS,
+                timeout=15,
+            )
+            if "login.php" in res.url:
+                log_func("[-] Sessao expirada. A voltar...", "red")
+                erro = True
+                break
+
+            campo_id, disponiveis = _veiculos_disponiveis(tipo, res.text)
+            if not disponiveis:
+                break
+
+            # Continua "disponivel" depois de confirmado: a rota nao ficou.
+            sem_efeito = atribuidos & disponiveis.keys()
+            if sem_efeito:
+                atribuidos -= sem_efeito
+                cidades.esquecer()
+                log_func(f"[X] {len(sem_efeito)} {tipo.plural} continuam parados apos confirmar", "red")
+
+            pendentes = [(v, c) for v, c in disponiveis.items() if v not in tratados]
+            atribuidas_na_pagina = 0
+            for indice, (vid, cidade) in enumerate(pendentes, start=1):
+                if abort_event.is_set():
+                    log_func("!!! OPERACAO ABORTADA PELO UTILIZADOR !!!", "red")
+                    return _resumir_rotas(tipo, avaliacoes, len(atribuidos), erro, log_func)
+                tratados.add(vid)
+                avaliacao = cidades.obter(campo_id, vid, cidade)
+                avaliacoes.append(avaliacao)
+                if avaliacao.melhor:
+                    if _atribuir_rota(tipo, campo_id, vid, avaliacao.melhor, log_func):
+                        atribuidos.add(vid)
+                        atribuidas_na_pagina += 1
+                    else:
+                        cidades.esquecer(cidade)
+                    time.sleep(PAUSA_PEDIDOS)
+                if progress_func:
+                    progress_func(indice, len(pendentes), f"{tipo.nome} {vid} (pagina {pagina})")
+
+            # Veiculos com rota saem da lista e os seguintes sobem, por isso a
+            # mesma pagina so volta a ser lida quando algum saiu.
+            if not atribuidas_na_pagina:
+                pagina += 1
+        else:
+            log_func(f"[!] Limite de {MAX_PAGINAS} paginas atingido.", "white")
+    except Exception as e:
+        erro = True
+        log_func(f"\n[X] Erro inesperado: {e}", "red")
+
+    return _resumir_rotas(tipo, avaliacoes, len(atribuidos), erro, log_func)
 
 
 def selecionar_melhor_rota_elite(log_func, min_passageiros=25000, min_lucro_km=0.75, min_lucro_rota=0, progress_func=None):
-    abort_event.clear()
-    log_func(
-        f"REQUISITOS [🛳️]: Min {min_passageiros} Pass. | "
-        f"Min {min_lucro_km:.2f}€/km | Min lucro {formatar_euros(min_lucro_rota)}",
-        "white",
-    )
+    limites = rotas.Limites(int(min_passageiros), float(min_lucro_km), int(min_lucro_rota))
+    return _selecionar_rotas(_NAVIOS, log_func, limites, progress_func)
 
-    MIN_PASSAGEIROS = int(min_passageiros)
-    MIN_LUCRO_KM = float(min_lucro_km)
-    MIN_LUCRO_ROTA = int(min_lucro_rota)
-    pagina_atual = 1
-    ids_ignorados = set()
-    trabalho_realizado = False
-
-    try:
-        while True:
-            if abort_event.is_set():
-                log_func("!!! OPERACAO ABORTADA PELO UTILIZADOR !!!", "red")
-                return
-
-            url_disponivel = f"{BASE_URL}/gestioneaza-nave.php?page={pagina_atual}&status=disponibil&uuid={UUID_VAL}"
-            res = session.get(url_disponivel, headers=HEADERS, timeout=15)
-
-            if "login.php" in res.url:
-                log_func("[-] Sessao expirada. A voltar...", "white")
-                return
-
-            blocos_naves = re.findall(r'preia-cursa-nave\.php\?id_nave=(\d+)&oras=([^&"\'\s]+)', res.text)
-
-            if not blocos_naves:
-                break
-
-            naves_uteis = [n for n in blocos_naves if n[0] not in ids_ignorados]
-            if not naves_uteis:
-                pagina_atual += 1
-                if pagina_atual > 50:
-                    log_func("[!] Limite de 50 paginas atingido.", "white")
-                    break
-                continue
-
-            rota_atribuida_nesta_pagina = False
-            total_pagina = len(naves_uteis)
-            progresso_pagina = 0
-            if progress_func:
-                progress_func(0, total_pagina, f"Navios pagina {pagina_atual}")
-
-            for nid, cidade in naves_uteis:
-                if abort_event.is_set():
-                    return
-
-                url_escolha = f"{BASE_URL}/preia-cursa-nave.php?id_nave={nid}&oras={cidade}&tip_marfa=persoane&uuid={UUID_VAL}"
-                res_opcoes = session.get(url_escolha, headers=HEADERS, timeout=15)
-
-                melhor, tinha_cards = _selecionar_melhor_opcao(
-                    res_opcoes.text, MIN_PASSAGEIROS, MIN_LUCRO_KM, MIN_LUCRO_ROTA
-                )
-
-                if not melhor:
-                    if tinha_cards:
-                        log_func(f"[i] Navio: {str(nid):<8}: Nenhuma rota valida.", "white")
-                        time.sleep(0.3)
-                    ids_ignorados.add(nid)
-                    progresso_pagina += 1
-                    if progress_func:
-                        detalhe = f"Navio {nid} sem rota valida" if tinha_cards else f"Navio {nid} analisado"
-                        progress_func(progresso_pagina, total_pagina, detalhe)
-                    continue
-
-                url_confirma = f"{BASE_URL}/confirma-cursa-nave.php?uuid={UUID_VAL}"
-                payload = {
-                    "id_nave": (None, str(nid)),
-                    "id_cursa": (None, str(melhor["id_cursa"])),
-                    "distanta": (None, str(melhor["dist"])),
-                    "pret_pe_km": (None, str(melhor["p_km"])),
-                    "castig_potential": (None, str(melhor["ganho"])),
-                }
-
-                r_post = session.post(url_confirma, headers=HEADERS, files=payload, timeout=10)
-                if r_post.status_code == 200 and "login.php" not in r_post.url:
-                    trabalho_realizado = True
-                    rota_atribuida_nesta_pagina = True
-                    destino = melhor["destino"].replace("+", " ")
-                    prefixo = "[🎪]" if melhor["evento"] else "[OK]"
-                    log_func(
-                        f"{prefixo} Navio: {str(nid):<8} | "
-                        f"{melhor['p_km']:>1.2f}€/km | "
-                        f"Lucro: {formatar_euros(melhor['ganho'])}"
-                        + (" | EVENTO" if melhor["evento"] else ""),
-                        "white",
-                    )
-                    stats_store.record_route_accepted(
-                        "ships", melhor["p_km"], melhor["ganho"], destino, melhor["evento"]
-                    )
-                    time.sleep(0.3)
-                    progresso_pagina += 1
-                    if progress_func:
-                        progress_func(progresso_pagina, total_pagina, f"Rota atribuida ao navio {nid}")
-                else:
-                    log_func(f"    [X] Falha ao confirmar rota do navio {nid}.", "red")
-                    progresso_pagina += 1
-                    if progress_func:
-                        progress_func(progresso_pagina, total_pagina, f"Navio {nid} analisado")
-
-            if not rota_atribuida_nesta_pagina:
-                pagina_atual += 1
-                if pagina_atual > 50:
-                    log_func("[!] Limite de 50 paginas atingido.", "white")
-                    break
-
-        if trabalho_realizado:
-            log_func("\n[i] Selecao de rotas dos navios concluida.", "white")
-
-    except Exception as e:
-        log_func(f"\n[X] Erro inesperado: {e}", "white")
 
 def selecionar_melhor_rota_avioes(log_func, min_passageiros=45, min_lucro_km=0.75, min_lucro_rota=0, progress_func=None):
-    abort_event.clear()
-    log_func(
-        f"REQUISITOS [✈️]: Min {min_passageiros} Pass. | "
-        f"Min {min_lucro_km:.2f}€/km | Min lucro {formatar_euros(min_lucro_rota)}",
-        "white",
-    )
+    limites = rotas.Limites(int(min_passageiros), float(min_lucro_km), int(min_lucro_rota))
+    return _selecionar_rotas(_AVIOES, log_func, limites, progress_func)
 
-    MIN_PASSAGEIROS = int(min_passageiros)
-    MIN_LUCRO_KM = float(min_lucro_km)
-    MIN_LUCRO_ROTA = int(min_lucro_rota)
-    pagina_atual = 1
-    ids_ignorados = set()
-    trabalho_realizado = False
-
-    try:
-        while True:
-            if abort_event.is_set():
-                log_func("!!! OPERACAO ABORTADA PELO UTILIZADOR !!!", "red")
-                return
-
-            url_disponivel = f"{BASE_URL}/gestioneaza-avioane.php?page={pagina_atual}&status=disponibil&uuid={UUID_VAL}"
-            res = session.get(url_disponivel, headers=HEADERS, timeout=15)
-
-            if "login.php" in res.url:
-                log_func("[-] Sessao expirada. A voltar...", "white")
-                return
-
-            avioes_uteis = re.findall(
-                r'preia-cursa-avioane\.php\?id_avioane=(\d+)&oras=([^&"\'\s]+)',
-                res.text,
-            )
-
-            id_field = "id_avioane"
-            if not avioes_uteis:
-                avioes_uteis = re.findall(
-                    r'preia-cursa-avioane\.php\?id_avion=(\d+)&oras=([^&"\'\s]+)',
-                    res.text,
-                )
-                id_field = "id_avion"
-
-            if not avioes_uteis:
-                break
-
-            avioes_uteis = [a for a in avioes_uteis if a[0] not in ids_ignorados]
-
-            if not avioes_uteis:
-                pagina_atual += 1
-                if pagina_atual > 50:
-                    log_func("[!] Limite de 50 paginas atingido.", "white")
-                    break
-                continue
-
-            rota_atribuida_nesta_pagina = False
-            total_pagina = len(avioes_uteis)
-            progresso_pagina = 0
-            if progress_func:
-                progress_func(0, total_pagina, f"Avioes pagina {pagina_atual}")
-
-            for aid, cidade in avioes_uteis:
-                if abort_event.is_set():
-                    return
-
-                url_escolha = (
-                    f"{BASE_URL}/preia-cursa-avioane.php?"
-                    f"{id_field}={aid}&oras={cidade}&tip_marfa=persoane&uuid={UUID_VAL}"
-                )
-                res_opcoes = session.get(url_escolha, headers=HEADERS, timeout=15)
-
-                melhor, tinha_cards = _selecionar_melhor_opcao(
-                    res_opcoes.text, MIN_PASSAGEIROS, MIN_LUCRO_KM, MIN_LUCRO_ROTA
-                )
-
-                if not melhor:
-                    if tinha_cards:
-                        log_func(f"[✈️] Aviao: {str(aid):<8}: Nenhuma rota disponivel.", "white")
-                        time.sleep(0.3)
-                    ids_ignorados.add(aid)
-                    progresso_pagina += 1
-                    if progress_func:
-                        detalhe = f"Aviao {aid} sem rota valida" if tinha_cards else f"Aviao {aid} analisado"
-                        progress_func(progresso_pagina, total_pagina, detalhe)
-                    continue
-
-                url_confirma = f"{BASE_URL}/confirma-cursa-avioane.php?uuid={UUID_VAL}"
-                payload = {
-                    id_field: (None, str(aid)),
-                    "id_cursa": (None, str(melhor["id_cursa"])),
-                    "distanta": (None, str(melhor["dist"])),
-                    "pret_pe_km": (None, str(melhor["p_km"])),
-                    "castig_potential": (None, str(melhor["ganho"])),
-                }
-
-                r_post = session.post(url_confirma, headers=HEADERS, files=payload, timeout=10)
-                if r_post.status_code == 200 and "login.php" not in r_post.url:
-                    trabalho_realizado = True
-                    rota_atribuida_nesta_pagina = True
-                    destino = melhor["destino"].replace("+", " ")
-                    prefixo = "[🎪]" if melhor["evento"] else "[✈️]"
-                    log_func(
-                        f"{prefixo} Aviao: {str(aid):<8} | "
-                        f"{melhor['p_km']:>1.2f} €/km | "
-                        f"Lucro: {formatar_euros(melhor['ganho'])}"
-                        + (" | EVENTO" if melhor["evento"] else ""),
-                        "white",
-                    )
-                    stats_store.record_route_accepted(
-                        "planes", melhor["p_km"], melhor["ganho"], destino, melhor["evento"]
-                    )
-                    time.sleep(0.3)
-                    progresso_pagina += 1
-                    if progress_func:
-                        progress_func(progresso_pagina, total_pagina, f"Rota atribuida ao aviao {aid}")
-                else:
-                    log_func(f"    [X] Falha ao confirmar rota do aviao {aid}.", "red")
-                    progresso_pagina += 1
-                    if progress_func:
-                        progress_func(progresso_pagina, total_pagina, f"Aviao {aid} analisado")
-
-
-            if not rota_atribuida_nesta_pagina:
-                pagina_atual += 1
-                if pagina_atual > 50:
-                    log_func("[!] Limite de 50 paginas atingido.", "white")
-                    break
-
-        if trabalho_realizado:
-            log_func("\n[i] Selecao de rotas dos avioes concluida.", "white")
-
-    except KeyboardInterrupt:
-        log_func("\n[*] A voltar ao menu...", "white")
-    except Exception as e:
-        log_func(f"\n[X] Erro inesperado: {e}", "white")
 
 def exibir_menu(log_func):
     while True:
